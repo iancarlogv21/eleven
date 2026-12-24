@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title AI Video Generator
+title Eleven
 where ffmpeg >nul 2>nul || (echo FFmpeg is missing. Install it with:  winget install Gyan.FFmpeg & pause & exit /b 1)
 if not exist "backend\.venv\Scripts\python.exe" (
   echo Setting up Python. This happens once.

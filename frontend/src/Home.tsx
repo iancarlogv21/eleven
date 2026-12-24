@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "./api";
-import { clock } from "./timing";
+import Logo from "./Logo";
+import { SHAPE, clock } from "./timing";
 import type { Aspect, Project, ProjectCard, SavedProject, Status } from "./types";
 import { Choice, Keys, Notice } from "./ui";
 
@@ -41,7 +42,8 @@ export default function Home({ status, onStatus, onMade }: {
       const plan = await api.plan(script);
       const project: Project = {
         title: plan.title, script, aspect, speaker, speed: 1, transition: "fade",
-        captions: aspect === "9:16" ? "bold" : "clean", caption_place: "bottom", music: null,
+        captions: aspect === "16:9" ? "clean" : "bold", caption_place: "bottom", music: null,
+        thumbnail: null, details: null,
         scenes: plan.scenes.map((s) => ({ ...blank, ...s, id: crypto.randomUUID() })),
       };
       onMade(await api.create(project));
@@ -75,7 +77,7 @@ export default function Home({ status, onStatus, onMade }: {
   return (
     <div className="home">
       <header className="top">
-        <span className="brand">AI Video Generator</span>
+        <Logo />
         <button className="quiet" onClick={() => setKeys(true)}>Keys</button>
       </header>
       <main>
@@ -96,7 +98,11 @@ export default function Home({ status, onStatus, onMade }: {
           <div className="setup">
             <Choice
               label="Shape" value={aspect} onChange={setAspect}
-              options={[{ value: "16:9", label: "Wide, for YouTube" }, { value: "9:16", label: "Tall, for Shorts" }]}
+              options={[
+                { value: "16:9", label: "Wide, for YouTube and Facebook" },
+                { value: "9:16", label: "Tall, for TikTok, Reels and Shorts" },
+                { value: "1:1", label: "Square, for feed posts" },
+              ]}
             />
             <label className="field">
               <span className="label">Voice</span>
@@ -140,7 +146,7 @@ export default function Home({ status, onStatus, onMade }: {
                       {c.thumbs.map((t) => <img key={t} src={`/files/media/${t}`} alt="" loading="lazy" />)}
                     </span>
                     <strong>{c.title || "Untitled video"}</strong>
-                    <span>{clock(c.seconds)}, {c.scenes} {c.scenes === 1 ? "scene" : "scenes"}, {c.aspect === "9:16" ? "tall" : "wide"}</span>
+                    <span>{clock(c.seconds)}, {c.scenes} {c.scenes === 1 ? "scene" : "scenes"}, {SHAPE[c.aspect]}</span>
                   </a>
                   {sure === c.id ? (
                     <span className="sure">

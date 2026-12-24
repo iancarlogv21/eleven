@@ -1,6 +1,9 @@
-# AI YouTube Video Generator
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+  <img src="docs/logo.svg" alt="Eleven" width="64">
+</picture>
 
-Paste a script and get a narrated video: scenes, pictures, voice, captions and music, exported as a 1080p MP4 for YouTube or Shorts.
+Paste a script and get a narrated video: scenes, pictures, voice, captions and music. It exports a 1080p MP4 in wide, tall or square, so the same video can go on YouTube, TikTok, Reels or a feed.
 
 ![The editor, with the script on the left, the preview in the middle and the timeline below](docs/editor.png)
 
@@ -12,13 +15,14 @@ Paste a script and get a narrated video: scenes, pictures, voice, captions and m
 - **Times the captions to the words.** Three styles, including one that lights up each word as it is said, and an SRT file.
 - **Shows it before exporting.** The preview plays the same camera moves, crossfades, captions and sound as the export.
 - **Edits like a video editor.** Drag scenes on the timeline, stretch them, choose the part of a photo that stays in view, undo and redo. Work is saved as you go.
+- **Prepares the post.** A thumbnail maker, and a draft of the title, description, tags and chapters, with the picture credits added.
 - **Has no length limit.** Long videos are rendered in pieces, so they need more time and disk space but not more memory.
 
 ## Run it on Windows
 
 You need [Python 3.13](https://www.python.org/downloads/), [Node.js 24](https://nodejs.org/) and FFmpeg (`winget install Gyan.FFmpeg`).
 
-Double-click `Video Generator.cmd`. The first run installs everything and downloads the voices, about 340 MB. After that it opens at http://127.0.0.1:5197.
+Double-click `Eleven.cmd`. The first run installs everything and downloads the voices, about 340 MB. After that it opens at http://127.0.0.1:5197.
 
 <details>
 <summary>Run it by hand</summary>
@@ -37,6 +41,8 @@ python -m venv .venv
 
 For work on the frontend, run `npm run dev` beside the backend and open http://localhost:5198.
 
+The landing page is in `frontend/site`. It reuses the editor's own preview and timeline. Run it with `npm run site`, and build it into `frontend/dist-site` with `npm run site:build`.
+
 </details>
 
 ### Keys
@@ -45,7 +51,7 @@ Both are optional and free to get. Add them in the app under **Keys**; they are 
 
 | Key | What it adds |
 | --- | --- |
-| [Gemini](https://aistudio.google.com/apikey) | Writes a script from a topic, plans better scenes and searches |
+| [Gemini](https://aistudio.google.com/apikey) | Writes a script from a topic, plans better scenes and searches, and writes the title, description and tags |
 | [Pexels](https://www.pexels.com/api/) | Better photos, and video clips. Without it, new photo searches stop at 10 a day |
 
 ## How it works
@@ -84,4 +90,4 @@ The backend tests export real videos and check their size, length, colors and so
 
 ## Credits
 
-Caption fonts: Poppins and Anton, under the SIL Open Font License. Voices: Kokoro-82M, under Apache 2.0.
+Fonts: Poppins and Anton in captions and Schibsted Grotesk in the app, all under the SIL Open Font License. The landing page's sample photos are CC0. Voices: Kokoro-82M, under Apache 2.0.
