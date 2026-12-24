@@ -1,285 +1,87 @@
-# 🎬 AI YouTube Video Generator
+# AI YouTube Video Generator
 
-> An AI-powered web application that transforms a script into an editable storyboard for YouTube video creation.
+Paste a script and get a narrated video: scenes, pictures, voice, captions and music, exported as a 1080p MP4 for YouTube or Shorts.
 
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi)
-![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python)
-![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite)
+![The editor, with the script on the left, the preview in the middle and the timeline below](docs/editor.png)
 
----
+## What it does
 
-## 📖 About
+- **Plans the scenes.** Gemini splits the script and picks what each scene should show. Without a Gemini key, a local splitter does it.
+- **Finds the pictures.** Photos and clips from Pexels, or openly licensed photos from Openverse when there is no key. Your own files work too.
+- **Speaks the narration.** Eight English voices run on your computer with Kokoro, so there is no cost per minute. You can also record your own voice, in any language.
+- **Times the captions to the words.** Three styles, including one that lights up each word as it is said, and an SRT file.
+- **Shows it before exporting.** The preview plays the same camera moves, crossfades, captions and sound as the export.
+- **Edits like a video editor.** Drag scenes on the timeline, stretch them, choose the part of a photo that stays in view, undo and redo. Work is saved as you go.
+- **Has no length limit.** Long videos are rendered in pieces, so they need more time and disk space but not more memory.
 
-AI YouTube Video Generator is a full-stack web application that helps content creators convert a script into an editable storyboard before generating a complete AI-powered video.
+## Run it on Windows
 
-The application analyzes a script, breaks it into scenes, and allows users to edit narration, visual descriptions, keywords, and durations before the video generation process.
+You need [Python 3.13](https://www.python.org/downloads/), [Node.js 24](https://nodejs.org/) and FFmpeg (`winget install Gyan.FFmpeg`).
 
-This project is currently under active development as part of my software engineering portfolio.
+Double-click `Video Generator.cmd`. The first run installs everything and downloads the voices, about 340 MB. After that it opens at http://127.0.0.1:5197.
 
----
+<details>
+<summary>Run it by hand</summary>
 
-# ✨ Current Features
-
-### 📝 Script Analyzer
-
-- Paste a script
-- Analyze script into multiple scenes
-- Automatic scene segmentation
-
-### 🎬 Scene Editor
-
-- ✏️ Edit narration
-- 🎨 Edit visual description
-- 🏷️ Edit search keywords
-- ⏱️ Edit estimated duration
-- ➕ Add scenes
-- 🗑️ Delete scenes
-- 📄 Duplicate scenes
-- ⬆️ Move scenes up
-- ⬇️ Move scenes down
-
-### 🔌 Backend API
-
-- FastAPI REST API
-- Pydantic validation
-- Modular backend architecture
-
----
-
-# 🛠 Tech Stack
-
-## Frontend
-
-- React
-- TypeScript
-- Vite
-- CSS
-
-## Backend
-
-- FastAPI
-- Python
-- Pydantic
-
-## Development Tools
-
-- Git
-- GitHub
-- VS Code
-
----
-
-# 📸 Screenshots
-
-## Dashboard
-
-
-
-![Dashboard](./docs/dashboard.png)
-
----
-
-## Scene Editor
-
-
-
-![Scene Editor](docs/scene-editor.png)
-
----
-
-# 📂 Project Structure
-
-```text
-youtube-ai-generator
-│
-├── backend
-│   ├── routers
-│   ├── schemas
-│   ├── services
-│   ├── main.py
-│   └── requirements.txt
-│
-├── frontend
-│   ├── src
-│   │   ├── components
-│   │   ├── pages
-│   │   ├── services
-│   │   └── types
-│   │
-│   ├── package.json
-│   └── vite.config.ts
-│
-└── README.md
-```
-
----
-
-# 🚀 Getting Started
-
-## Clone the repository
-
-```bash
-git clone https://github.com/iancarlogv21/youtube-ai-generator.git
-```
-
-## Backend
-
-```bash
-cd backend
-
-python -m venv .venv
-
-# Windows
-.venv\Scripts\activate
-
-pip install -r requirements.txt
-
-uvicorn main:app --reload
-```
-
-Backend will run at:
-
-```
-http://127.0.0.1:8000
-```
-
-Swagger API Documentation:
-
-```
-http://127.0.0.1:8000/docs
-```
-
----
-
-## Frontend
-
-```bash
+```sh
 cd frontend
+npm ci
+npm run build
 
-npm install
-
-npm run dev
+cd ../backend
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt   # .venv/bin/python on Mac and Linux
+.venv/Scripts/python setup.py
+.venv/Scripts/python -m uvicorn app.main:app --port 5197
 ```
 
-Frontend will run at:
+For work on the frontend, run `npm run dev` beside the backend and open http://localhost:5198.
+
+</details>
+
+### Keys
+
+Both are optional and free to get. Add them in the app under **Keys**; they are stored in `backend/.env`, which Git ignores.
+
+| Key | What it adds |
+| --- | --- |
+| [Gemini](https://aistudio.google.com/apikey) | Writes a script from a topic, plans better scenes and searches |
+| [Pexels](https://www.pexels.com/api/) | Better photos, and video clips. Without it, new photo searches stop at 10 a day |
+
+## How it works
 
 ```
-http://localhost:5173
+script -> scenes -> pictures + voices -> timeline -> preview (browser)
+                                                  -> export  (OpenCV + FFmpeg)
 ```
 
----
+- **One set of timing rules, written twice.** `backend/app/timeline.py` times the export and `frontend/src/timing.ts` times the preview. Both are tested against the same answers in `shared/timeline.json`, so they cannot drift apart.
+- **Exports are made of pieces.** Each piece runs from the start of one scene to the start of the next, with its crossfade and captions already drawn. A few are drawn at once and then joined without encoding again. See `draw` in `backend/app/render.py`.
+- **Captions follow the voice.** The voice model reports when each sound is spoken. Those times are matched to the written words, including numbers, which are one written word but several spoken ones.
+- **Only found pictures are downloaded.** The browser sends the id of a search result, never an address, so the server cannot be told to fetch something else.
 
-# 🗺 Development Roadmap
+| Part | Made with |
+| --- | --- |
+| Frontend | React 19, TypeScript, Vite, Web Audio |
+| Backend | FastAPI, Pydantic, SQLite |
+| Video | OpenCV, FFmpeg, libass |
+| Voice | Kokoro-82M on ONNX Runtime |
 
-##  Sprint 1 — Foundation
+## Tests
 
-- Project setup
-- React + TypeScript
-- FastAPI backend
-- REST API
-- Script Analyzer
-
----
-
-##  Sprint 2 — Scene Editor
-
-- Edit Scene
-- Add Scene
-- Delete Scene
-- Duplicate Scene
-- Reorder Scene
-- Component Refactoring
-
----
-
-## 🚧 Sprint 3 — AI Scene Generation (Current)
-
-- OpenAI Integration
-- AI Storyboard Generation
-- Better Visual Descriptions
-- Smarter Keywords
-
----
-
-## 📅 Future Plans
-
-- 🎥 Stock Video Search (Pexels)
-- 🖼 AI Image Generation
-- 🎙 AI Voice Generation
-- 🎞 Timeline Editor
-- ✂️ FFmpeg Video Rendering
-- 📝 Subtitle Generation
-- 📤 Export MP4
-- 🔐 User Authentication
-- ☁ Cloud Deployment
-
----
-
-# 🏗 Architecture
-
-```text
-Script
-    │
-    ▼
-FastAPI Backend
-    │
-    ▼
-Scene Analyzer
-    │
-    ▼
-Scene Editor
-    │
-    ▼
-Media Search
-    │
-    ▼
-Voice Generation
-    │
-    ▼
-FFmpeg
-    │
-    ▼
-Export MP4
+```sh
+cd backend && .venv/Scripts/python -m unittest
+cd frontend && npm test && npm run lint
 ```
 
----
+The backend tests export real videos and check their size, length, colors and sound. They need FFmpeg but not the internet or any key.
 
-# 🎯 Learning Goals
+## Limits
 
-This project is being developed to strengthen my skills in:
+- It is made to run on your own computer, one export at a time. It has no accounts and should not be put on a public server as it is.
+- The built-in voices speak English only.
+- Captions on your own recordings are spread evenly over the words, so they are less exact.
 
-- Full-Stack Web Development
-- React
-- TypeScript
-- FastAPI
-- REST API Design
-- AI Application Development
-- Software Architecture
-- Git & GitHub
+## Credits
 
----
-
-# 👨‍💻 Author
-
-**Ian Carlo Ventura**
-
-Bachelor of Science in Information Technology (BSIT)
-
-City College of San Fernando, Pampanga
-
-GitHub: 
-
----
-
-# ⭐ Project Status
-
-🚧 **Currently in Active Development**
-
-The project is continuously being improved as new AI features are implemented.
-
-
-## Sprint 9: Cinematic Video Export
-
-Video export now supports varied camera motion, crossfades, opening/closing fades, landscape and vertical Shorts output, and render-stage progress. See [Sprint 9 usage, API, and verification](docs/sprint-9.md).
+Caption fonts: Poppins and Anton, under the SIL Open Font License. Voices: Kokoro-82M, under Apache 2.0.
