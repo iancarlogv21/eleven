@@ -1,10 +1,6 @@
-import { StrictMode } from "react";
+import "@fontsource-variable/schibsted-grotesk";
 import { createRoot } from "react-dom/client";
-import "./index.css";
-import App from "./App.tsx";
+import App from "./App";
+import "./style.css";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-);
+createRoot(document.getElementById("root")!).render(<App />);
