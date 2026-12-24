@@ -1,0 +1,2489 @@
+[
+ {
+  "project": {
+   "title": "Untitled video",
+   "script": "",
+   "aspect": "16:9",
+   "transition": "fade",
+   "captions": "clean",
+   "caption_place": "bottom",
+   "speaker": "af_heart",
+   "speed": 1,
+   "music": null,
+   "scenes": [
+    {
+     "id": "a",
+     "narration": "Workers pick each cherry by hand, and only when it is ripe. Nothing else will do.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": null,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "made",
+      "text": "Workers pick each cherry by hand, and only when it is ripe. Nothing else will do.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 5.913,
+      "words": [
+       {
+        "text": "Workers",
+        "start": 0.0,
+        "end": 0.27
+       },
+       {
+        "text": "pick",
+        "start": 0.31,
+        "end": 0.5800000000000001
+       },
+       {
+        "text": "each",
+        "start": 0.62,
+        "end": 0.89
+       },
+       {
+        "text": "cherry",
+        "start": 0.9299999999999999,
+        "end": 1.2
+       },
+       {
+        "text": "by",
+        "start": 1.24,
+        "end": 1.51
+       },
+       {
+        "text": "hand,",
+        "start": 1.55,
+        "end": 1.82
+       },
+       {
+        "text": "and",
+        "start": 1.8599999999999999,
+        "end": 2.13
+       },
+       {
+        "text": "only",
+        "start": 2.17,
+        "end": 2.44
+       },
+       {
+        "text": "when",
+        "start": 2.48,
+        "end": 2.75
+       },
+       {
+        "text": "it",
+        "start": 2.79,
+        "end": 3.06
+       },
+       {
+        "text": "is",
+        "start": 3.1,
+        "end": 3.37
+       },
+       {
+        "text": "ripe.",
+        "start": 3.41,
+        "end": 3.68
+       },
+       {
+        "text": "Nothing",
+        "start": 4.319999999999999,
+        "end": 4.59
+       },
+       {
+        "text": "else",
+        "start": 4.63,
+        "end": 4.9
+       },
+       {
+        "text": "will",
+        "start": 4.9399999999999995,
+        "end": 5.209999999999999
+       },
+       {
+        "text": "do.",
+        "start": 5.25,
+        "end": 5.52
+       }
+      ]
+     }
+    },
+    {
+     "id": "b",
+     "narration": "Short.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 1.0,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": null
+    },
+    {
+     "id": "c",
+     "narration": "A recording with no word times, spread out by length instead.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": null,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "cccccccccccccccccccccccccccccccc",
+      "source": "recorded",
+      "text": "A recording with no word times, spread out by length instead.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 3.377,
+      "words": []
+     }
+    },
+    {
+     "id": "d",
+     "narration": "",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 2.45,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": null
+    },
+    {
+     "id": "e",
+     "narration": "Held longer than the voice needs.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 9.05,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "source": "recorded",
+      "text": "Held longer than the voice needs.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 2.2,
+      "words": []
+     }
+    }
+   ]
+  },
+  "expect": {
+   "spans": [
+    {
+     "start": 0,
+     "frames": 204,
+     "overlap": 0
+    },
+    {
+     "start": 189,
+     "frames": 30,
+     "overlap": 15
+    },
+    {
+     "start": 204,
+     "frames": 128,
+     "overlap": 15
+    },
+    {
+     "start": 317,
+     "frames": 74,
+     "overlap": 15
+    },
+    {
+     "start": 376,
+     "frames": 272,
+     "overlap": 15
+    }
+   ],
+   "total": 648,
+   "lines": [
+    {
+     "start": 0.4,
+     "end": 2.26,
+     "words": [
+      {
+       "text": "Workers",
+       "start": 0.4,
+       "end": 0.67
+      },
+      {
+       "text": "pick",
+       "start": 0.71,
+       "end": 0.9800000000000001
+      },
+      {
+       "text": "each",
+       "start": 1.02,
+       "end": 1.29
+      },
+      {
+       "text": "cherry",
+       "start": 1.33,
+       "end": 1.6
+      },
+      {
+       "text": "by",
+       "start": 1.6400000000000001,
+       "end": 1.9100000000000001
+      },
+      {
+       "text": "hand,",
+       "start": 1.9500000000000002,
+       "end": 2.22
+      }
+     ]
+    },
+    {
+     "start": 2.26,
+     "end": 4.38,
+     "words": [
+      {
+       "text": "and",
+       "start": 2.26,
+       "end": 2.53
+      },
+      {
+       "text": "only",
+       "start": 2.57,
+       "end": 2.84
+      },
+      {
+       "text": "when",
+       "start": 2.88,
+       "end": 3.15
+      },
+      {
+       "text": "it",
+       "start": 3.19,
+       "end": 3.46
+      },
+      {
+       "text": "is",
+       "start": 3.5,
+       "end": 3.77
+      },
+      {
+       "text": "ripe.",
+       "start": 3.81,
+       "end": 4.08
+      }
+     ]
+    },
+    {
+     "start": 4.72,
+     "end": 6.22,
+     "words": [
+      {
+       "text": "Nothing",
+       "start": 4.72,
+       "end": 4.99
+      },
+      {
+       "text": "else",
+       "start": 5.03,
+       "end": 5.300000000000001
+      },
+      {
+       "text": "will",
+       "start": 5.34,
+       "end": 5.609999999999999
+      },
+      {
+       "text": "do.",
+       "start": 5.65,
+       "end": 5.92
+      }
+     ]
+    },
+    {
+     "start": 6.7,
+     "end": 7.1000000000000005,
+     "words": [
+      {
+       "text": "Short.",
+       "start": 6.7,
+       "end": 6.8
+      }
+     ]
+    },
+    {
+     "start": 7.2,
+     "end": 8.942967741935483,
+     "words": [
+      {
+       "text": "A",
+       "start": 7.2,
+       "end": 7.308935483870968
+      },
+      {
+       "text": "recording",
+       "start": 7.308935483870968,
+       "end": 7.853612903225806
+      },
+      {
+       "text": "with",
+       "start": 7.853612903225806,
+       "end": 8.125951612903226
+      },
+      {
+       "text": "no",
+       "start": 8.125951612903226,
+       "end": 8.289354838709677
+      },
+      {
+       "text": "word",
+       "start": 8.289354838709677,
+       "end": 8.561693548387098
+      },
+      {
+       "text": "times,",
+       "start": 8.561693548387098,
+       "end": 8.942967741935483
+      }
+     ]
+    },
+    {
+     "start": 8.942967741935483,
+     "end": 10.876999999999999,
+     "words": [
+      {
+       "text": "spread",
+       "start": 8.942967741935483,
+       "end": 9.32424193548387
+      },
+      {
+       "text": "out",
+       "start": 9.32424193548387,
+       "end": 9.542112903225807
+      },
+      {
+       "text": "by",
+       "start": 9.542112903225807,
+       "end": 9.705516129032258
+      },
+      {
+       "text": "length",
+       "start": 9.705516129032258,
+       "end": 10.086790322580645
+      },
+      {
+       "text": "instead.",
+       "start": 10.086790322580645,
+       "end": 10.577
+      }
+     ]
+    },
+    {
+     "start": 12.933333333333334,
+     "end": 15.433333333333334,
+     "words": [
+      {
+       "text": "Held",
+       "start": 12.933333333333334,
+       "end": 13.25686274509804
+      },
+      {
+       "text": "longer",
+       "start": 13.25686274509804,
+       "end": 13.709803921568628
+      },
+      {
+       "text": "than",
+       "start": 13.709803921568628,
+       "end": 14.033333333333333
+      },
+      {
+       "text": "the",
+       "start": 14.033333333333333,
+       "end": 14.292156862745099
+      },
+      {
+       "text": "voice",
+       "start": 14.292156862745099,
+       "end": 14.680392156862744
+      },
+      {
+       "text": "needs.",
+       "start": 14.680392156862744,
+       "end": 15.133333333333333
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "project": {
+   "title": "Untitled video",
+   "script": "",
+   "aspect": "9:16",
+   "transition": "cut",
+   "captions": "clean",
+   "caption_place": "bottom",
+   "speaker": "af_heart",
+   "speed": 1,
+   "music": null,
+   "scenes": [
+    {
+     "id": "a",
+     "narration": "Workers pick each cherry by hand, and only when it is ripe. Nothing else will do.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": null,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "made",
+      "text": "Workers pick each cherry by hand, and only when it is ripe. Nothing else will do.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 5.913,
+      "words": [
+       {
+        "text": "Workers",
+        "start": 0.0,
+        "end": 0.27
+       },
+       {
+        "text": "pick",
+        "start": 0.31,
+        "end": 0.5800000000000001
+       },
+       {
+        "text": "each",
+        "start": 0.62,
+        "end": 0.89
+       },
+       {
+        "text": "cherry",
+        "start": 0.9299999999999999,
+        "end": 1.2
+       },
+       {
+        "text": "by",
+        "start": 1.24,
+        "end": 1.51
+       },
+       {
+        "text": "hand,",
+        "start": 1.55,
+        "end": 1.82
+       },
+       {
+        "text": "and",
+        "start": 1.8599999999999999,
+        "end": 2.13
+       },
+       {
+        "text": "only",
+        "start": 2.17,
+        "end": 2.44
+       },
+       {
+        "text": "when",
+        "start": 2.48,
+        "end": 2.75
+       },
+       {
+        "text": "it",
+        "start": 2.79,
+        "end": 3.06
+       },
+       {
+        "text": "is",
+        "start": 3.1,
+        "end": 3.37
+       },
+       {
+        "text": "ripe.",
+        "start": 3.41,
+        "end": 3.68
+       },
+       {
+        "text": "Nothing",
+        "start": 4.319999999999999,
+        "end": 4.59
+       },
+       {
+        "text": "else",
+        "start": 4.63,
+        "end": 4.9
+       },
+       {
+        "text": "will",
+        "start": 4.9399999999999995,
+        "end": 5.209999999999999
+       },
+       {
+        "text": "do.",
+        "start": 5.25,
+        "end": 5.52
+       }
+      ]
+     }
+    },
+    {
+     "id": "b",
+     "narration": "Short.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 1.0,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": null
+    },
+    {
+     "id": "c",
+     "narration": "A recording with no word times, spread out by length instead.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": null,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "cccccccccccccccccccccccccccccccc",
+      "source": "recorded",
+      "text": "A recording with no word times, spread out by length instead.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 3.377,
+      "words": []
+     }
+    },
+    {
+     "id": "d",
+     "narration": "",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 2.45,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": null
+    },
+    {
+     "id": "e",
+     "narration": "Held longer than the voice needs.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 9.05,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "source": "recorded",
+      "text": "Held longer than the voice needs.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 2.2,
+      "words": []
+     }
+    }
+   ]
+  },
+  "expect": {
+   "spans": [
+    {
+     "start": 0,
+     "frames": 204,
+     "overlap": 0
+    },
+    {
+     "start": 204,
+     "frames": 30,
+     "overlap": 0
+    },
+    {
+     "start": 234,
+     "frames": 128,
+     "overlap": 0
+    },
+    {
+     "start": 362,
+     "frames": 74,
+     "overlap": 0
+    },
+    {
+     "start": 436,
+     "frames": 272,
+     "overlap": 0
+    }
+   ],
+   "total": 708,
+   "lines": [
+    {
+     "start": 0.4,
+     "end": 1.6400000000000001,
+     "words": [
+      {
+       "text": "Workers",
+       "start": 0.4,
+       "end": 0.67
+      },
+      {
+       "text": "pick",
+       "start": 0.71,
+       "end": 0.9800000000000001
+      },
+      {
+       "text": "each",
+       "start": 1.02,
+       "end": 1.29
+      },
+      {
+       "text": "cherry",
+       "start": 1.33,
+       "end": 1.6
+      }
+     ]
+    },
+    {
+     "start": 1.6400000000000001,
+     "end": 3.19,
+     "words": [
+      {
+       "text": "by",
+       "start": 1.6400000000000001,
+       "end": 1.9100000000000001
+      },
+      {
+       "text": "hand,",
+       "start": 1.9500000000000002,
+       "end": 2.22
+      },
+      {
+       "text": "and",
+       "start": 2.26,
+       "end": 2.53
+      },
+      {
+       "text": "only",
+       "start": 2.57,
+       "end": 2.84
+      },
+      {
+       "text": "when",
+       "start": 2.88,
+       "end": 3.15
+      }
+     ]
+    },
+    {
+     "start": 3.19,
+     "end": 4.38,
+     "words": [
+      {
+       "text": "it",
+       "start": 3.19,
+       "end": 3.46
+      },
+      {
+       "text": "is",
+       "start": 3.5,
+       "end": 3.77
+      },
+      {
+       "text": "ripe.",
+       "start": 3.81,
+       "end": 4.08
+      }
+     ]
+    },
+    {
+     "start": 4.72,
+     "end": 6.22,
+     "words": [
+      {
+       "text": "Nothing",
+       "start": 4.72,
+       "end": 4.99
+      },
+      {
+       "text": "else",
+       "start": 5.03,
+       "end": 5.300000000000001
+      },
+      {
+       "text": "will",
+       "start": 5.34,
+       "end": 5.609999999999999
+      },
+      {
+       "text": "do.",
+       "start": 5.65,
+       "end": 5.92
+      }
+     ]
+    },
+    {
+     "start": 7.2,
+     "end": 7.6000000000000005,
+     "words": [
+      {
+       "text": "Short.",
+       "start": 7.2,
+       "end": 7.3
+      }
+     ]
+    },
+    {
+     "start": 8.2,
+     "end": 9.561693548387096,
+     "words": [
+      {
+       "text": "A",
+       "start": 8.2,
+       "end": 8.308935483870966
+      },
+      {
+       "text": "recording",
+       "start": 8.308935483870966,
+       "end": 8.853612903225805
+      },
+      {
+       "text": "with",
+       "start": 8.853612903225805,
+       "end": 9.125951612903226
+      },
+      {
+       "text": "no",
+       "start": 9.125951612903226,
+       "end": 9.289354838709677
+      },
+      {
+       "text": "word",
+       "start": 9.289354838709677,
+       "end": 9.561693548387096
+      }
+     ]
+    },
+    {
+     "start": 9.561693548387096,
+     "end": 10.705516129032258,
+     "words": [
+      {
+       "text": "times,",
+       "start": 9.561693548387096,
+       "end": 9.942967741935483
+      },
+      {
+       "text": "spread",
+       "start": 9.942967741935483,
+       "end": 10.32424193548387
+      },
+      {
+       "text": "out",
+       "start": 10.32424193548387,
+       "end": 10.542112903225807
+      },
+      {
+       "text": "by",
+       "start": 10.542112903225807,
+       "end": 10.705516129032258
+      }
+     ]
+    },
+    {
+     "start": 10.705516129032258,
+     "end": 11.876999999999999,
+     "words": [
+      {
+       "text": "length",
+       "start": 10.705516129032258,
+       "end": 11.086790322580644
+      },
+      {
+       "text": "instead.",
+       "start": 11.086790322580644,
+       "end": 11.576999999999998
+      }
+     ]
+    },
+    {
+     "start": 14.933333333333334,
+     "end": 16.2921568627451,
+     "words": [
+      {
+       "text": "Held",
+       "start": 14.933333333333334,
+       "end": 15.25686274509804
+      },
+      {
+       "text": "longer",
+       "start": 15.25686274509804,
+       "end": 15.709803921568628
+      },
+      {
+       "text": "than",
+       "start": 15.709803921568628,
+       "end": 16.033333333333335
+      },
+      {
+       "text": "the",
+       "start": 16.033333333333335,
+       "end": 16.2921568627451
+      }
+     ]
+    },
+    {
+     "start": 16.2921568627451,
+     "end": 17.433333333333334,
+     "words": [
+      {
+       "text": "voice",
+       "start": 16.2921568627451,
+       "end": 16.680392156862744
+      },
+      {
+       "text": "needs.",
+       "start": 16.680392156862744,
+       "end": 17.133333333333333
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "project": {
+   "title": "Untitled video",
+   "script": "",
+   "aspect": "16:9",
+   "transition": "cut",
+   "captions": "bold",
+   "caption_place": "bottom",
+   "speaker": "af_heart",
+   "speed": 1,
+   "music": null,
+   "scenes": [
+    {
+     "id": "a",
+     "narration": "Workers pick each cherry by hand, and only when it is ripe. Nothing else will do.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": null,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "made",
+      "text": "Workers pick each cherry by hand, and only when it is ripe. Nothing else will do.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 5.913,
+      "words": [
+       {
+        "text": "Workers",
+        "start": 0.0,
+        "end": 0.27
+       },
+       {
+        "text": "pick",
+        "start": 0.31,
+        "end": 0.5800000000000001
+       },
+       {
+        "text": "each",
+        "start": 0.62,
+        "end": 0.89
+       },
+       {
+        "text": "cherry",
+        "start": 0.9299999999999999,
+        "end": 1.2
+       },
+       {
+        "text": "by",
+        "start": 1.24,
+        "end": 1.51
+       },
+       {
+        "text": "hand,",
+        "start": 1.55,
+        "end": 1.82
+       },
+       {
+        "text": "and",
+        "start": 1.8599999999999999,
+        "end": 2.13
+       },
+       {
+        "text": "only",
+        "start": 2.17,
+        "end": 2.44
+       },
+       {
+        "text": "when",
+        "start": 2.48,
+        "end": 2.75
+       },
+       {
+        "text": "it",
+        "start": 2.79,
+        "end": 3.06
+       },
+       {
+        "text": "is",
+        "start": 3.1,
+        "end": 3.37
+       },
+       {
+        "text": "ripe.",
+        "start": 3.41,
+        "end": 3.68
+       },
+       {
+        "text": "Nothing",
+        "start": 4.319999999999999,
+        "end": 4.59
+       },
+       {
+        "text": "else",
+        "start": 4.63,
+        "end": 4.9
+       },
+       {
+        "text": "will",
+        "start": 4.9399999999999995,
+        "end": 5.209999999999999
+       },
+       {
+        "text": "do.",
+        "start": 5.25,
+        "end": 5.52
+       }
+      ]
+     }
+    },
+    {
+     "id": "b",
+     "narration": "Short.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 1.0,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": null
+    },
+    {
+     "id": "c",
+     "narration": "A recording with no word times, spread out by length instead.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": null,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "cccccccccccccccccccccccccccccccc",
+      "source": "recorded",
+      "text": "A recording with no word times, spread out by length instead.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 3.377,
+      "words": []
+     }
+    },
+    {
+     "id": "d",
+     "narration": "",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 2.45,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": null
+    },
+    {
+     "id": "e",
+     "narration": "Held longer than the voice needs.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 9.05,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "source": "recorded",
+      "text": "Held longer than the voice needs.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 2.2,
+      "words": []
+     }
+    }
+   ]
+  },
+  "expect": {
+   "spans": [
+    {
+     "start": 0,
+     "frames": 204,
+     "overlap": 0
+    },
+    {
+     "start": 204,
+     "frames": 30,
+     "overlap": 0
+    },
+    {
+     "start": 234,
+     "frames": 128,
+     "overlap": 0
+    },
+    {
+     "start": 362,
+     "frames": 74,
+     "overlap": 0
+    },
+    {
+     "start": 436,
+     "frames": 272,
+     "overlap": 0
+    }
+   ],
+   "total": 708,
+   "lines": [
+    {
+     "start": 0.4,
+     "end": 1.33,
+     "words": [
+      {
+       "text": "Workers",
+       "start": 0.4,
+       "end": 0.67
+      },
+      {
+       "text": "pick",
+       "start": 0.71,
+       "end": 0.9800000000000001
+      },
+      {
+       "text": "each",
+       "start": 1.02,
+       "end": 1.29
+      }
+     ]
+    },
+    {
+     "start": 1.33,
+     "end": 2.26,
+     "words": [
+      {
+       "text": "cherry",
+       "start": 1.33,
+       "end": 1.6
+      },
+      {
+       "text": "by",
+       "start": 1.6400000000000001,
+       "end": 1.9100000000000001
+      },
+      {
+       "text": "hand,",
+       "start": 1.9500000000000002,
+       "end": 2.22
+      }
+     ]
+    },
+    {
+     "start": 2.26,
+     "end": 3.5,
+     "words": [
+      {
+       "text": "and",
+       "start": 2.26,
+       "end": 2.53
+      },
+      {
+       "text": "only",
+       "start": 2.57,
+       "end": 2.84
+      },
+      {
+       "text": "when",
+       "start": 2.88,
+       "end": 3.15
+      },
+      {
+       "text": "it",
+       "start": 3.19,
+       "end": 3.46
+      }
+     ]
+    },
+    {
+     "start": 3.5,
+     "end": 4.38,
+     "words": [
+      {
+       "text": "is",
+       "start": 3.5,
+       "end": 3.77
+      },
+      {
+       "text": "ripe.",
+       "start": 3.81,
+       "end": 4.08
+      }
+     ]
+    },
+    {
+     "start": 4.72,
+     "end": 5.65,
+     "words": [
+      {
+       "text": "Nothing",
+       "start": 4.72,
+       "end": 4.99
+      },
+      {
+       "text": "else",
+       "start": 5.03,
+       "end": 5.300000000000001
+      },
+      {
+       "text": "will",
+       "start": 5.34,
+       "end": 5.609999999999999
+      }
+     ]
+    },
+    {
+     "start": 5.65,
+     "end": 6.22,
+     "words": [
+      {
+       "text": "do.",
+       "start": 5.65,
+       "end": 5.92
+      }
+     ]
+    },
+    {
+     "start": 7.2,
+     "end": 7.6000000000000005,
+     "words": [
+      {
+       "text": "Short.",
+       "start": 7.2,
+       "end": 7.3
+      }
+     ]
+    },
+    {
+     "start": 8.2,
+     "end": 9.125951612903226,
+     "words": [
+      {
+       "text": "A",
+       "start": 8.2,
+       "end": 8.308935483870966
+      },
+      {
+       "text": "recording",
+       "start": 8.308935483870966,
+       "end": 8.853612903225805
+      },
+      {
+       "text": "with",
+       "start": 8.853612903225805,
+       "end": 9.125951612903226
+      }
+     ]
+    },
+    {
+     "start": 9.125951612903226,
+     "end": 9.942967741935483,
+     "words": [
+      {
+       "text": "no",
+       "start": 9.125951612903226,
+       "end": 9.289354838709677
+      },
+      {
+       "text": "word",
+       "start": 9.289354838709677,
+       "end": 9.561693548387096
+      },
+      {
+       "text": "times,",
+       "start": 9.561693548387096,
+       "end": 9.942967741935483
+      }
+     ]
+    },
+    {
+     "start": 9.942967741935483,
+     "end": 10.705516129032258,
+     "words": [
+      {
+       "text": "spread",
+       "start": 9.942967741935483,
+       "end": 10.32424193548387
+      },
+      {
+       "text": "out",
+       "start": 10.32424193548387,
+       "end": 10.542112903225807
+      },
+      {
+       "text": "by",
+       "start": 10.542112903225807,
+       "end": 10.705516129032258
+      }
+     ]
+    },
+    {
+     "start": 10.705516129032258,
+     "end": 11.876999999999999,
+     "words": [
+      {
+       "text": "length",
+       "start": 10.705516129032258,
+       "end": 11.086790322580644
+      },
+      {
+       "text": "instead.",
+       "start": 11.086790322580644,
+       "end": 11.576999999999998
+      }
+     ]
+    },
+    {
+     "start": 14.933333333333334,
+     "end": 16.033333333333335,
+     "words": [
+      {
+       "text": "Held",
+       "start": 14.933333333333334,
+       "end": 15.25686274509804
+      },
+      {
+       "text": "longer",
+       "start": 15.25686274509804,
+       "end": 15.709803921568628
+      },
+      {
+       "text": "than",
+       "start": 15.709803921568628,
+       "end": 16.033333333333335
+      }
+     ]
+    },
+    {
+     "start": 16.033333333333335,
+     "end": 17.433333333333334,
+     "words": [
+      {
+       "text": "the",
+       "start": 16.033333333333335,
+       "end": 16.2921568627451
+      },
+      {
+       "text": "voice",
+       "start": 16.2921568627451,
+       "end": 16.680392156862744
+      },
+      {
+       "text": "needs.",
+       "start": 16.680392156862744,
+       "end": 17.133333333333333
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "project": {
+   "title": "Untitled video",
+   "script": "",
+   "aspect": "9:16",
+   "transition": "fade",
+   "captions": "bold",
+   "caption_place": "bottom",
+   "speaker": "af_heart",
+   "speed": 1,
+   "music": null,
+   "scenes": [
+    {
+     "id": "a",
+     "narration": "Workers pick each cherry by hand, and only when it is ripe. Nothing else will do.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": null,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "made",
+      "text": "Workers pick each cherry by hand, and only when it is ripe. Nothing else will do.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 5.913,
+      "words": [
+       {
+        "text": "Workers",
+        "start": 0.0,
+        "end": 0.27
+       },
+       {
+        "text": "pick",
+        "start": 0.31,
+        "end": 0.5800000000000001
+       },
+       {
+        "text": "each",
+        "start": 0.62,
+        "end": 0.89
+       },
+       {
+        "text": "cherry",
+        "start": 0.9299999999999999,
+        "end": 1.2
+       },
+       {
+        "text": "by",
+        "start": 1.24,
+        "end": 1.51
+       },
+       {
+        "text": "hand,",
+        "start": 1.55,
+        "end": 1.82
+       },
+       {
+        "text": "and",
+        "start": 1.8599999999999999,
+        "end": 2.13
+       },
+       {
+        "text": "only",
+        "start": 2.17,
+        "end": 2.44
+       },
+       {
+        "text": "when",
+        "start": 2.48,
+        "end": 2.75
+       },
+       {
+        "text": "it",
+        "start": 2.79,
+        "end": 3.06
+       },
+       {
+        "text": "is",
+        "start": 3.1,
+        "end": 3.37
+       },
+       {
+        "text": "ripe.",
+        "start": 3.41,
+        "end": 3.68
+       },
+       {
+        "text": "Nothing",
+        "start": 4.319999999999999,
+        "end": 4.59
+       },
+       {
+        "text": "else",
+        "start": 4.63,
+        "end": 4.9
+       },
+       {
+        "text": "will",
+        "start": 4.9399999999999995,
+        "end": 5.209999999999999
+       },
+       {
+        "text": "do.",
+        "start": 5.25,
+        "end": 5.52
+       }
+      ]
+     }
+    },
+    {
+     "id": "b",
+     "narration": "Short.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 1.0,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": null
+    },
+    {
+     "id": "c",
+     "narration": "A recording with no word times, spread out by length instead.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": null,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "cccccccccccccccccccccccccccccccc",
+      "source": "recorded",
+      "text": "A recording with no word times, spread out by length instead.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 3.377,
+      "words": []
+     }
+    },
+    {
+     "id": "d",
+     "narration": "",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 2.45,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": null
+    },
+    {
+     "id": "e",
+     "narration": "Held longer than the voice needs.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 9.05,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "source": "recorded",
+      "text": "Held longer than the voice needs.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 2.2,
+      "words": []
+     }
+    }
+   ]
+  },
+  "expect": {
+   "spans": [
+    {
+     "start": 0,
+     "frames": 204,
+     "overlap": 0
+    },
+    {
+     "start": 189,
+     "frames": 30,
+     "overlap": 15
+    },
+    {
+     "start": 204,
+     "frames": 128,
+     "overlap": 15
+    },
+    {
+     "start": 317,
+     "frames": 74,
+     "overlap": 15
+    },
+    {
+     "start": 376,
+     "frames": 272,
+     "overlap": 15
+    }
+   ],
+   "total": 648,
+   "lines": [
+    {
+     "start": 0.4,
+     "end": 1.02,
+     "words": [
+      {
+       "text": "Workers",
+       "start": 0.4,
+       "end": 0.67
+      },
+      {
+       "text": "pick",
+       "start": 0.71,
+       "end": 0.9800000000000001
+      }
+     ]
+    },
+    {
+     "start": 1.02,
+     "end": 1.9500000000000002,
+     "words": [
+      {
+       "text": "each",
+       "start": 1.02,
+       "end": 1.29
+      },
+      {
+       "text": "cherry",
+       "start": 1.33,
+       "end": 1.6
+      },
+      {
+       "text": "by",
+       "start": 1.6400000000000001,
+       "end": 1.9100000000000001
+      }
+     ]
+    },
+    {
+     "start": 1.9500000000000002,
+     "end": 2.88,
+     "words": [
+      {
+       "text": "hand,",
+       "start": 1.9500000000000002,
+       "end": 2.22
+      },
+      {
+       "text": "and",
+       "start": 2.26,
+       "end": 2.53
+      },
+      {
+       "text": "only",
+       "start": 2.57,
+       "end": 2.84
+      }
+     ]
+    },
+    {
+     "start": 2.88,
+     "end": 3.81,
+     "words": [
+      {
+       "text": "when",
+       "start": 2.88,
+       "end": 3.15
+      },
+      {
+       "text": "it",
+       "start": 3.19,
+       "end": 3.46
+      },
+      {
+       "text": "is",
+       "start": 3.5,
+       "end": 3.77
+      }
+     ]
+    },
+    {
+     "start": 3.81,
+     "end": 4.38,
+     "words": [
+      {
+       "text": "ripe.",
+       "start": 3.81,
+       "end": 4.08
+      }
+     ]
+    },
+    {
+     "start": 4.72,
+     "end": 5.34,
+     "words": [
+      {
+       "text": "Nothing",
+       "start": 4.72,
+       "end": 4.99
+      },
+      {
+       "text": "else",
+       "start": 5.03,
+       "end": 5.300000000000001
+      }
+     ]
+    },
+    {
+     "start": 5.34,
+     "end": 6.22,
+     "words": [
+      {
+       "text": "will",
+       "start": 5.34,
+       "end": 5.609999999999999
+      },
+      {
+       "text": "do.",
+       "start": 5.65,
+       "end": 5.92
+      }
+     ]
+    },
+    {
+     "start": 6.7,
+     "end": 7.1000000000000005,
+     "words": [
+      {
+       "text": "Short.",
+       "start": 6.7,
+       "end": 6.8
+      }
+     ]
+    },
+    {
+     "start": 7.2,
+     "end": 7.853612903225806,
+     "words": [
+      {
+       "text": "A",
+       "start": 7.2,
+       "end": 7.308935483870968
+      },
+      {
+       "text": "recording",
+       "start": 7.308935483870968,
+       "end": 7.853612903225806
+      }
+     ]
+    },
+    {
+     "start": 7.853612903225806,
+     "end": 8.561693548387098,
+     "words": [
+      {
+       "text": "with",
+       "start": 7.853612903225806,
+       "end": 8.125951612903226
+      },
+      {
+       "text": "no",
+       "start": 8.125951612903226,
+       "end": 8.289354838709677
+      },
+      {
+       "text": "word",
+       "start": 8.289354838709677,
+       "end": 8.561693548387098
+      }
+     ]
+    },
+    {
+     "start": 8.561693548387098,
+     "end": 9.32424193548387,
+     "words": [
+      {
+       "text": "times,",
+       "start": 8.561693548387098,
+       "end": 8.942967741935483
+      },
+      {
+       "text": "spread",
+       "start": 8.942967741935483,
+       "end": 9.32424193548387
+      }
+     ]
+    },
+    {
+     "start": 9.32424193548387,
+     "end": 10.086790322580645,
+     "words": [
+      {
+       "text": "out",
+       "start": 9.32424193548387,
+       "end": 9.542112903225807
+      },
+      {
+       "text": "by",
+       "start": 9.542112903225807,
+       "end": 9.705516129032258
+      },
+      {
+       "text": "length",
+       "start": 9.705516129032258,
+       "end": 10.086790322580645
+      }
+     ]
+    },
+    {
+     "start": 10.086790322580645,
+     "end": 10.876999999999999,
+     "words": [
+      {
+       "text": "instead.",
+       "start": 10.086790322580645,
+       "end": 10.577
+      }
+     ]
+    },
+    {
+     "start": 12.933333333333334,
+     "end": 13.709803921568628,
+     "words": [
+      {
+       "text": "Held",
+       "start": 12.933333333333334,
+       "end": 13.25686274509804
+      },
+      {
+       "text": "longer",
+       "start": 13.25686274509804,
+       "end": 13.709803921568628
+      }
+     ]
+    },
+    {
+     "start": 13.709803921568628,
+     "end": 14.680392156862744,
+     "words": [
+      {
+       "text": "than",
+       "start": 13.709803921568628,
+       "end": 14.033333333333333
+      },
+      {
+       "text": "the",
+       "start": 14.033333333333333,
+       "end": 14.292156862745099
+      },
+      {
+       "text": "voice",
+       "start": 14.292156862745099,
+       "end": 14.680392156862744
+      }
+     ]
+    },
+    {
+     "start": 14.680392156862744,
+     "end": 15.433333333333334,
+     "words": [
+      {
+       "text": "needs.",
+       "start": 14.680392156862744,
+       "end": 15.133333333333333
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "project": {
+   "title": "Untitled video",
+   "script": "",
+   "aspect": "9:16",
+   "transition": "fade",
+   "captions": "box",
+   "caption_place": "bottom",
+   "speaker": "af_heart",
+   "speed": 1,
+   "music": null,
+   "scenes": [
+    {
+     "id": "a",
+     "narration": "Workers pick each cherry by hand, and only when it is ripe. Nothing else will do.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": null,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "made",
+      "text": "Workers pick each cherry by hand, and only when it is ripe. Nothing else will do.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 5.913,
+      "words": [
+       {
+        "text": "Workers",
+        "start": 0.0,
+        "end": 0.27
+       },
+       {
+        "text": "pick",
+        "start": 0.31,
+        "end": 0.5800000000000001
+       },
+       {
+        "text": "each",
+        "start": 0.62,
+        "end": 0.89
+       },
+       {
+        "text": "cherry",
+        "start": 0.9299999999999999,
+        "end": 1.2
+       },
+       {
+        "text": "by",
+        "start": 1.24,
+        "end": 1.51
+       },
+       {
+        "text": "hand,",
+        "start": 1.55,
+        "end": 1.82
+       },
+       {
+        "text": "and",
+        "start": 1.8599999999999999,
+        "end": 2.13
+       },
+       {
+        "text": "only",
+        "start": 2.17,
+        "end": 2.44
+       },
+       {
+        "text": "when",
+        "start": 2.48,
+        "end": 2.75
+       },
+       {
+        "text": "it",
+        "start": 2.79,
+        "end": 3.06
+       },
+       {
+        "text": "is",
+        "start": 3.1,
+        "end": 3.37
+       },
+       {
+        "text": "ripe.",
+        "start": 3.41,
+        "end": 3.68
+       },
+       {
+        "text": "Nothing",
+        "start": 4.319999999999999,
+        "end": 4.59
+       },
+       {
+        "text": "else",
+        "start": 4.63,
+        "end": 4.9
+       },
+       {
+        "text": "will",
+        "start": 4.9399999999999995,
+        "end": 5.209999999999999
+       },
+       {
+        "text": "do.",
+        "start": 5.25,
+        "end": 5.52
+       }
+      ]
+     }
+    },
+    {
+     "id": "b",
+     "narration": "Short.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 1.0,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": null
+    },
+    {
+     "id": "c",
+     "narration": "A recording with no word times, spread out by length instead.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": null,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "cccccccccccccccccccccccccccccccc",
+      "source": "recorded",
+      "text": "A recording with no word times, spread out by length instead.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 3.377,
+      "words": []
+     }
+    },
+    {
+     "id": "d",
+     "narration": "",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 2.45,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": null
+    },
+    {
+     "id": "e",
+     "narration": "Held longer than the voice needs.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 9.05,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "source": "recorded",
+      "text": "Held longer than the voice needs.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 2.2,
+      "words": []
+     }
+    }
+   ]
+  },
+  "expect": {
+   "spans": [
+    {
+     "start": 0,
+     "frames": 204,
+     "overlap": 0
+    },
+    {
+     "start": 189,
+     "frames": 30,
+     "overlap": 15
+    },
+    {
+     "start": 204,
+     "frames": 128,
+     "overlap": 15
+    },
+    {
+     "start": 317,
+     "frames": 74,
+     "overlap": 15
+    },
+    {
+     "start": 376,
+     "frames": 272,
+     "overlap": 15
+    }
+   ],
+   "total": 648,
+   "lines": [
+    {
+     "start": 0.4,
+     "end": 1.6400000000000001,
+     "words": [
+      {
+       "text": "Workers",
+       "start": 0.4,
+       "end": 0.67
+      },
+      {
+       "text": "pick",
+       "start": 0.71,
+       "end": 0.9800000000000001
+      },
+      {
+       "text": "each",
+       "start": 1.02,
+       "end": 1.29
+      },
+      {
+       "text": "cherry",
+       "start": 1.33,
+       "end": 1.6
+      }
+     ]
+    },
+    {
+     "start": 1.6400000000000001,
+     "end": 3.19,
+     "words": [
+      {
+       "text": "by",
+       "start": 1.6400000000000001,
+       "end": 1.9100000000000001
+      },
+      {
+       "text": "hand,",
+       "start": 1.9500000000000002,
+       "end": 2.22
+      },
+      {
+       "text": "and",
+       "start": 2.26,
+       "end": 2.53
+      },
+      {
+       "text": "only",
+       "start": 2.57,
+       "end": 2.84
+      },
+      {
+       "text": "when",
+       "start": 2.88,
+       "end": 3.15
+      }
+     ]
+    },
+    {
+     "start": 3.19,
+     "end": 4.38,
+     "words": [
+      {
+       "text": "it",
+       "start": 3.19,
+       "end": 3.46
+      },
+      {
+       "text": "is",
+       "start": 3.5,
+       "end": 3.77
+      },
+      {
+       "text": "ripe.",
+       "start": 3.81,
+       "end": 4.08
+      }
+     ]
+    },
+    {
+     "start": 4.72,
+     "end": 6.22,
+     "words": [
+      {
+       "text": "Nothing",
+       "start": 4.72,
+       "end": 4.99
+      },
+      {
+       "text": "else",
+       "start": 5.03,
+       "end": 5.300000000000001
+      },
+      {
+       "text": "will",
+       "start": 5.34,
+       "end": 5.609999999999999
+      },
+      {
+       "text": "do.",
+       "start": 5.65,
+       "end": 5.92
+      }
+     ]
+    },
+    {
+     "start": 6.7,
+     "end": 7.1000000000000005,
+     "words": [
+      {
+       "text": "Short.",
+       "start": 6.7,
+       "end": 6.8
+      }
+     ]
+    },
+    {
+     "start": 7.2,
+     "end": 8.561693548387098,
+     "words": [
+      {
+       "text": "A",
+       "start": 7.2,
+       "end": 7.308935483870968
+      },
+      {
+       "text": "recording",
+       "start": 7.308935483870968,
+       "end": 7.853612903225806
+      },
+      {
+       "text": "with",
+       "start": 7.853612903225806,
+       "end": 8.125951612903226
+      },
+      {
+       "text": "no",
+       "start": 8.125951612903226,
+       "end": 8.289354838709677
+      },
+      {
+       "text": "word",
+       "start": 8.289354838709677,
+       "end": 8.561693548387098
+      }
+     ]
+    },
+    {
+     "start": 8.561693548387098,
+     "end": 9.705516129032258,
+     "words": [
+      {
+       "text": "times,",
+       "start": 8.561693548387098,
+       "end": 8.942967741935483
+      },
+      {
+       "text": "spread",
+       "start": 8.942967741935483,
+       "end": 9.32424193548387
+      },
+      {
+       "text": "out",
+       "start": 9.32424193548387,
+       "end": 9.542112903225807
+      },
+      {
+       "text": "by",
+       "start": 9.542112903225807,
+       "end": 9.705516129032258
+      }
+     ]
+    },
+    {
+     "start": 9.705516129032258,
+     "end": 10.876999999999999,
+     "words": [
+      {
+       "text": "length",
+       "start": 9.705516129032258,
+       "end": 10.086790322580645
+      },
+      {
+       "text": "instead.",
+       "start": 10.086790322580645,
+       "end": 10.577
+      }
+     ]
+    },
+    {
+     "start": 12.933333333333334,
+     "end": 14.292156862745099,
+     "words": [
+      {
+       "text": "Held",
+       "start": 12.933333333333334,
+       "end": 13.25686274509804
+      },
+      {
+       "text": "longer",
+       "start": 13.25686274509804,
+       "end": 13.709803921568628
+      },
+      {
+       "text": "than",
+       "start": 13.709803921568628,
+       "end": 14.033333333333333
+      },
+      {
+       "text": "the",
+       "start": 14.033333333333333,
+       "end": 14.292156862745099
+      }
+     ]
+    },
+    {
+     "start": 14.292156862745099,
+     "end": 15.433333333333334,
+     "words": [
+      {
+       "text": "voice",
+       "start": 14.292156862745099,
+       "end": 14.680392156862744
+      },
+      {
+       "text": "needs.",
+       "start": 14.680392156862744,
+       "end": 15.133333333333333
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "project": {
+   "title": "Untitled video",
+   "script": "",
+   "aspect": "16:9",
+   "transition": "fade",
+   "captions": "none",
+   "caption_place": "bottom",
+   "speaker": "af_heart",
+   "speed": 1,
+   "music": null,
+   "scenes": [
+    {
+     "id": "a",
+     "narration": "Workers pick each cherry by hand, and only when it is ripe. Nothing else will do.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": null,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "made",
+      "text": "Workers pick each cherry by hand, and only when it is ripe. Nothing else will do.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 5.913,
+      "words": [
+       {
+        "text": "Workers",
+        "start": 0.0,
+        "end": 0.27
+       },
+       {
+        "text": "pick",
+        "start": 0.31,
+        "end": 0.5800000000000001
+       },
+       {
+        "text": "each",
+        "start": 0.62,
+        "end": 0.89
+       },
+       {
+        "text": "cherry",
+        "start": 0.9299999999999999,
+        "end": 1.2
+       },
+       {
+        "text": "by",
+        "start": 1.24,
+        "end": 1.51
+       },
+       {
+        "text": "hand,",
+        "start": 1.55,
+        "end": 1.82
+       },
+       {
+        "text": "and",
+        "start": 1.8599999999999999,
+        "end": 2.13
+       },
+       {
+        "text": "only",
+        "start": 2.17,
+        "end": 2.44
+       },
+       {
+        "text": "when",
+        "start": 2.48,
+        "end": 2.75
+       },
+       {
+        "text": "it",
+        "start": 2.79,
+        "end": 3.06
+       },
+       {
+        "text": "is",
+        "start": 3.1,
+        "end": 3.37
+       },
+       {
+        "text": "ripe.",
+        "start": 3.41,
+        "end": 3.68
+       },
+       {
+        "text": "Nothing",
+        "start": 4.319999999999999,
+        "end": 4.59
+       },
+       {
+        "text": "else",
+        "start": 4.63,
+        "end": 4.9
+       },
+       {
+        "text": "will",
+        "start": 4.9399999999999995,
+        "end": 5.209999999999999
+       },
+       {
+        "text": "do.",
+        "start": 5.25,
+        "end": 5.52
+       }
+      ]
+     }
+    },
+    {
+     "id": "b",
+     "narration": "Short.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 1.0,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": null
+    },
+    {
+     "id": "c",
+     "narration": "A recording with no word times, spread out by length instead.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": null,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "cccccccccccccccccccccccccccccccc",
+      "source": "recorded",
+      "text": "A recording with no word times, spread out by length instead.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 3.377,
+      "words": []
+     }
+    },
+    {
+     "id": "d",
+     "narration": "",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 2.45,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": null
+    },
+    {
+     "id": "e",
+     "narration": "Held longer than the voice needs.",
+     "keyword": "",
+     "visual_description": "",
+     "image_prompt": "",
+     "seconds": 9.05,
+     "motion": "auto",
+     "focus_x": 0.5,
+     "focus_y": 0.5,
+     "media": null,
+     "voice": {
+      "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "source": "recorded",
+      "text": "Held longer than the voice needs.",
+      "speaker": "",
+      "speed": 1,
+      "seconds": 2.2,
+      "words": []
+     }
+    }
+   ]
+  },
+  "expect": {
+   "spans": [
+    {
+     "start": 0,
+     "frames": 204,
+     "overlap": 0
+    },
+    {
+     "start": 189,
+     "frames": 30,
+     "overlap": 15
+    },
+    {
+     "start": 204,
+     "frames": 128,
+     "overlap": 15
+    },
+    {
+     "start": 317,
+     "frames": 74,
+     "overlap": 15
+    },
+    {
+     "start": 376,
+     "frames": 272,
+     "overlap": 15
+    }
+   ],
+   "total": 648,
+   "lines": []
+  }
+ }
+]

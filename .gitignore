@@ -1,20 +1,9 @@
-# Secrets
 .env
-backend/.env
-
-# Python
 __pycache__/
 *.pyc
-
-# Virtual environments
 .venv/
-.venv-1/
-venv/
-backend/.venv/
-
-# Node
 node_modules/
-frontend/node_modules/
-# Generated media and render scratch files
-backend/generated_videos/
-backend/temp/
+dist/
+backend/data/
+backend/voices/
+*.log
