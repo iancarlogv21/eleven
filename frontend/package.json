@@ -1,11 +1,13 @@
 {
-  "name": "video-generator",
+  "name": "eleven",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "site": "vite --config site/vite.config.ts",
+    "site:build": "tsc -b && vite build --config site/vite.config.ts",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs"

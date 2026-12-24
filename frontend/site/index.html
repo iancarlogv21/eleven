@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e8eaed" />
+    <meta name="description" content="Paste a script and get a narrated video with pictures, a voice and captions. Free, and it runs on your own computer." />
+    <meta property="og:title" content="Eleven - From script to video" />
+    <meta property="og:description" content="Paste a script and get a narrated video with pictures, a voice and captions." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./site.css" />
+    <title>Eleven - From script to video</title>
+  </head>
+  <body>
+    <header class="bar">
+      <a href="#top" aria-label="Eleven, top of the page"><svg class="logo" role="img" aria-label="Eleven" viewBox="0 0 74 84"><path fill="currentColor" d="M0 18 28 0v84H0zM46 18 74 0v84H46z"/></svg></a>
+      <nav>
+        <a href="#editor">Editor</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/iancarlogv21/eleven">GitHub</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="say">
+          <h1>Paste a script. Get a video.</h1>
+          <p>Eleven finds the pictures, reads the words aloud and times the captions. You fix what you like, then post it anywhere.</p>
+        </div>
+        <div class="pair">
+          <div class="sheet" id="words">
+            <!-- script -->
+          </div>
+          <figure>
+            <video id="film" src="/coffee.mp4" poster="/poster.jpg" width="1280" height="720" muted loop playsinline preload="metadata"></video>
+            <figcaption>
+              <button id="sound">Play with sound</button>
+              <span>Made in Eleven from the script beside it. Pick a word to go there.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="work" id="editor">
+        <div class="lead">
+          <h2>Then make it yours</h2>
+          <p>This is the real editor with the same video. Drag a scene to another place, pull its edge to hold it longer, or try another shape.</p>
+        </div>
+        <div id="demo"><p>Loading the editor</p></div>
+      </section>
+
+      <section class="post">
+        <div class="lead">
+          <h2>Leave with everything the post needs</h2>
+          <p>The video, a thumbnail in the same shape, captions as a file, and a first draft of the words, all yours to edit.</p>
+        </div>
+        <div class="parcel">
+          <img src="/thumbnail.jpg" width="1280" height="720" loading="lazy" alt="Thumbnail with the words From cherry to cup over red coffee cherries" />
+          <dl>
+            <dt>Title</dt>
+            <dd>How coffee is made, from cherry to cup</dd>
+            <dt>Description</dt>
+            <dd>Every cup of coffee starts as a red cherry on a mountain farm. Follow it from picking and drying to roasting and brewing.</dd>
+            <dt>Tags</dt>
+            <dd>coffee, how coffee is made, coffee farm, coffee cherry, coffee roasting</dd>
+            <dt>Also</dt>
+            <dd>Chapters for longer videos, picture credits, and an SRT file</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="facts">
+        <h2>Good to know</h2>
+        <div>
+          <article>
+            <h3>There is no length limit</h3>
+            <p>Long videos are drawn in pieces, so they take more time and disk space, not more memory. A ten-minute test took about six minutes on a mid-range laptop.</p>
+          </article>
+          <article>
+            <h3>The voices cost nothing</h3>
+            <p>Eight English voices run on your computer. For any other language, record yourself scene by scene.</p>
+          </article>
+          <article>
+            <h3>Pictures come with credits</h3>
+            <p>Photos come from free libraries, and their credits are ready to paste. You can use your own photos and clips too.</p>
+          </article>
+          <article>
+            <h3>Keys are optional</h3>
+            <p>It works without any account. A free Gemini key plans better scenes and writes the post. A free Pexels key adds video clips, and more than 10 photo searches a day.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="install" id="install">
+        <div class="lead">
+          <h2>Install it on Windows</h2>
+          <p>Eleven is free and its code is open to read. It runs on your computer, so there is no account to make.</p>
+        </div>
+        <ol>
+          <li>Install <a href="https://www.python.org/downloads/">Python 3.13</a>, <a href="https://nodejs.org/">Node.js 24</a>, and FFmpeg by typing <code>winget install Gyan.FFmpeg</code> in a terminal.</li>
+          <li>Download the code from GitHub and unzip it.</li>
+          <li>Double-click <code>Eleven.cmd</code>. The first start downloads about 340 MB of voices, then the app opens in your browser.</li>
+        </ol>
+        <a class="button dark big" href="https://github.com/iancarlogv21/eleven">Get it on GitHub</a>
+      </section>
+    </main>
+    <footer>
+      <p>Made by <a href="https://ianventura.com">Ian Carlo Ventura</a></p>
+      <p>Sample photos are CC0, by eliasdanielarias11, Francisco Herrera, kennethsalazar1, Negative Space, fireskystudios.com and Rawpixel. Voice by Kokoro.</p>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

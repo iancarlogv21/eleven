@@ -7,3 +7,4 @@ dist/
 backend/data/
 backend/voices/
 *.log
+dist-site/
