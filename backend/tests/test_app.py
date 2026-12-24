@@ -165,6 +165,14 @@ class App(unittest.TestCase):
             red, _, blue = pixel(path, (spans[i]["start"] + spans[i]["overlap"] + 1) / 30)
             self.assertEqual(red > blue, i % 2 == 0)
 
+    def test_square_video(self):
+        job = self.export(self.project(aspect="1:1", captions="bold", scenes=[
+            {"id": "a", "media": self.upload(), "narration": "One two", "seconds": 1.5},
+        ])["id"])
+        self.assertEqual(job["status"], "completed", job)
+        found = probe(config.EXPORTS / f"{job['id']}.mp4")["video"]
+        self.assertEqual((found["width"], found["height"]), (1080, 1080))
+
     def test_stop_an_export(self):
         made = self.project(scenes=[{"id": str(i), "media": self.upload(), "seconds": 60} for i in range(2)])
         job = self.web.post(f"/api/projects/{made['id']}/exports").json()
@@ -180,7 +188,7 @@ class App(unittest.TestCase):
         self.assertFalse((config.EXPORTS / f"{job['id']}.mp4").exists())
 
     def test_bad_input(self):
-        self.assertEqual(self.web.post("/api/projects", json={"aspect": "1:1"}).status_code, 422)
+        self.assertEqual(self.web.post("/api/projects", json={"aspect": "4:3"}).status_code, 422)
         bad = {"id": "a", "media": {**self.upload(), "file": "../../.env"}}
         self.assertEqual(self.web.post("/api/projects", json={"scenes": [bad]}).status_code, 422)
         self.assertEqual(self.web.post("/api/media", json={"id": "http://127.0.0.1"}).status_code, 400)
@@ -219,6 +227,30 @@ class App(unittest.TestCase):
             self.assertFalse(self.web.put("/api/keys", json={"pexels": ""}).json()["pexels"])
             self.assertNotIn("secret-123", file.read_text())
             self.assertEqual(self.web.put("/api/keys", json={"google": "a\nB=c"}).status_code, 422)
+
+    def test_details(self):
+        said = ["Coffee grows on farms. It is red.", "Farmers pick the coffee.", "Then coffee is roasted.", "Last, it is brewed."]
+        body = {"title": "Coffee <3", "scenes": [{"id": str(i), "narration": t, "seconds": 12} for i, t in enumerate(said)]}
+        got = self.web.post("/api/details", json=body).json()
+        self.assertEqual((got["title"], got["description"]), ("Coffee 3", "Coffee grows on farms. It is red."))
+        self.assertEqual(got["tags"][0], "coffee")
+        self.assertEqual([c["scene"] for c in got["chapters"]], ["0", "1", "2", "3"])
+        body["scenes"] = body["scenes"][:2]
+        self.assertEqual(self.web.post("/api/details", json=body).json()["chapters"], [])
+        self.assertEqual(self.web.post("/api/details", json={"scenes": []}).status_code, 400)
+        many = [{"id": str(i), "narration": "Some words.", "seconds": 7} for i in range(600)]
+        found = self.web.post("/api/details", json={"scenes": many}).json()["chapters"]
+        self.assertTrue(10 <= len(found) <= 15, len(found))
+
+        class Reply:
+            text = json.dumps({"title": "T" * 150, "description": "D", "tags": ["#a", "a", "b,c"], "chapters": ["Only one"]})
+
+        with patch.dict(os.environ, GOOGLE_API_KEY="x"), patch.object(scenes.genai, "Client") as client:
+            client.return_value.models.generate_content.return_value = Reply
+            got = self.web.post("/api/details", json={"scenes": many[:20]}).json()
+        self.assertLessEqual(len(got["title"]), 100)
+        self.assertEqual(got["tags"], ["a", "b c"])
+        self.assertEqual(got["chapters"][0]["title"], "Some words. Some words. Some words…")
 
     def test_searches(self):
         photo = {

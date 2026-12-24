@@ -7,10 +7,13 @@ export const TAIL = 0.5;
 const FADE_FRAMES = 15;
 const MOTIONS = ["zoom_in", "pan_right", "zoom_out", "pan_left"] as const;
 const LINE_LENGTH = {
-  clean: { "16:9": 44, "9:16": 24 },
-  box: { "16:9": 44, "9:16": 24 },
-  bold: { "16:9": 18, "9:16": 14 },
+  clean: { "16:9": 44, "9:16": 24, "1:1": 30 },
+  box: { "16:9": 44, "9:16": 24, "1:1": 30 },
+  bold: { "16:9": 18, "9:16": 14, "1:1": 16 },
 };
+
+export const SHAPE = { "16:9": "wide", "9:16": "tall", "1:1": "square" };
+export const PIXELS = { "16:9": [1920, 1080], "9:16": [1080, 1920], "1:1": [1080, 1080] };
 
 export type Span = { start: number; frames: number; overlap: number };
 export type Line = { start: number; end: number; words: Word[] };

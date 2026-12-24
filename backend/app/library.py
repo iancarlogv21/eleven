@@ -13,7 +13,7 @@ from PIL import Image, ImageOps
 from . import config
 from .models import Credit, Media
 
-AGENT = {"User-Agent": "video-generator/1.0 (local desktop tool)"}
+AGENT = {"User-Agent": "eleven/1.0 (local desktop tool)"}
 MAX_IMAGE = 40 * 1024 * 1024
 MAX_VIDEO = 2 * 1024 * 1024 * 1024
 _found: OrderedDict[str, dict] = OrderedDict()
@@ -61,7 +61,7 @@ def _pexels(client: httpx.Client, query: str, kind: str, aspect: str) -> list[di
     auth = {"Authorization": config.key("pexels")}
     ask = {
         "query": query, "per_page": 24,
-        "orientation": "portrait" if aspect == "9:16" else "landscape",
+        "orientation": {"9:16": "portrait", "1:1": "square"}.get(aspect, "landscape"),
     }
     out = []
     if kind == "image":
@@ -87,7 +87,7 @@ def _openverse(client: httpx.Client, query: str, aspect: str) -> list[dict]:
     """No key needed, but only 10 searches a day."""
     data = _get(client, "https://api.openverse.org/v1/images/", params={
         "q": query, "license": "cc0,pdm,by", "page_size": 20, "size": "large",
-        "aspect_ratio": "tall" if aspect == "9:16" else "wide", "excluded_source": "wikimedia",
+        "aspect_ratio": {"9:16": "tall", "1:1": "square,wide"}.get(aspect, "wide"), "excluded_source": "wikimedia",
     })
     return [
         {

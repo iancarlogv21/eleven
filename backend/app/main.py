@@ -9,9 +9,9 @@ from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import config, library, render, scenes, store, voice
+from . import config, library, publish, render, scenes, store, voice
 from .captions import to_srt
-from .models import Job, Media, Music, Project, SavedProject, Voice
+from .models import Details, Job, Media, Music, Project, SavedProject, Voice
 
 
 @asynccontextmanager
@@ -20,7 +20,7 @@ async def life(_: FastAPI):
     yield
 
 
-app = FastAPI(title="AI YouTube Video Generator API", version="1.0.0", lifespan=life)
+app = FastAPI(title="Eleven API", version="1.0.0", lifespan=life)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
 renderer = render.Renderer()
 
@@ -126,6 +126,11 @@ def make_scenes(body: Script) -> dict:
 @app.post("/api/script")
 def write_script(body: Topic) -> dict:
     return {"script": scenes.draft(body.topic.strip(), body.seconds)}
+
+
+@app.post("/api/details")
+def make_details(body: Project) -> Details:
+    return publish.write(body)
 
 
 @app.get("/api/media")

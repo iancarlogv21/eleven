@@ -2,6 +2,7 @@ import { memo, useCallback, useEffect, useMemo, useReducer, useRef, useState } f
 import { api } from "./api";
 import Export from "./Export";
 import { begin, change } from "./history";
+import Publish from "./Publish";
 import { ScenePanel, VideoPanel } from "./Panels";
 import { usePlayer } from "./player";
 import Stage from "./Stage";
@@ -10,7 +11,7 @@ import Timeline from "./Timeline";
 import type { Project, SavedProject, Scene, Status } from "./types";
 import { Keys, Notice } from "./ui";
 
-type Tab = "script" | "scene" | "video";
+type Tab = "script" | "scene" | "video" | "publish";
 
 const strip = ({ id: _i, created_at: _c, updated_at: _u, ...project }: SavedProject): Project => project;
 
@@ -305,11 +306,14 @@ export default function Editor({ saved, fresh, status, onStatus, onLeave }: {
       <aside className="panel">
         <div className="tabs" role="tablist">
           <button role="tab" className="phone" aria-selected={tab === "script"} onClick={() => setTab("script")}>Script</button>
-          <button role="tab" aria-selected={tab !== "video"} data-on={tab === "scene"} onClick={() => setTab("scene")}>Scene</button>
+          <button role="tab" aria-selected={tab === "scene" || tab === "script"} onClick={() => setTab("scene")}>Scene</button>
           <button role="tab" aria-selected={tab === "video"} onClick={() => setTab("video")}>Whole video</button>
+          <button role="tab" aria-selected={tab === "publish"} onClick={() => setTab("publish")}>Publish</button>
         </div>
         <div className="panel-body">
-          {tab === "video" ? (
+          {tab === "publish" ? (
+            <Publish project={project} status={status} edit={edit} onError={setError} onKeys={() => setOpen("keys")} />
+          ) : tab === "video" ? (
             <VideoPanel
               project={project} status={status} edit={edit} onError={setError} onKeys={() => setOpen("keys")}
               todo={{ noVoice, oldVoice, noPicture, speaking, looking }} sayAll={sayAll} findAll={findAll}

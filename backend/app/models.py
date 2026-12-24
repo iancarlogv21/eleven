@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Aspect = Literal["16:9", "9:16"]
+Aspect = Literal["16:9", "9:16", "1:1"]
 Motion = Literal["auto", "zoom_in", "zoom_out", "pan_left", "pan_right", "still"]
 CaptionStyle = Literal["none", "clean", "box", "bold"]
 Id = Field(pattern=r"^[a-f0-9]{32}$")
@@ -62,6 +62,27 @@ class Music(BaseModel):
     volume: float = Field(0.25, ge=0, le=1)
 
 
+class Thumbnail(BaseModel):
+    scene: str = ""
+    text: str = Field("", max_length=200)
+    style: Literal["bold", "clean", "band"] = "bold"
+    place: Literal["left", "center", "bottom"] = "left"
+
+
+class Chapter(BaseModel):
+    scene: str
+    title: str = Field(max_length=200)
+
+
+class Details(BaseModel):
+    """What goes with the video when it is posted."""
+
+    title: str = Field("", max_length=200)
+    description: str = ""
+    tags: list[str] = []
+    chapters: list[Chapter] = []
+
+
 class Project(BaseModel):
     title: str = Field("Untitled video", max_length=200)
     script: str = ""
@@ -73,6 +94,8 @@ class Project(BaseModel):
     speed: float = Field(1, ge=0.7, le=1.4)
     music: Music | None = None
     scenes: list[Scene] = []
+    thumbnail: Thumbnail | None = None
+    details: Details | None = None
 
 
 class SavedProject(Project):

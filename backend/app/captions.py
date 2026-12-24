@@ -5,7 +5,7 @@ from . import config
 from .models import Project
 from .timeline import caption_lines
 
-SIZES = {"16:9": (1920, 1080), "9:16": (1080, 1920)}
+SIZES = {"16:9": (1920, 1080), "9:16": (1080, 1920), "1:1": (1080, 1080)}
 FONTS = {
     "clean": ("Poppins SemiBold", "Poppins-SemiBold.ttf"),
     "box": ("Poppins SemiBold", "Poppins-SemiBold.ttf"),
@@ -13,11 +13,11 @@ FONTS = {
 }
 # Text size and bottom margin as a share of the video height. Same numbers in Stage.tsx.
 TEXT = {
-    ("clean", "16:9"): 0.046, ("clean", "9:16"): 0.034,
-    ("box", "16:9"): 0.042, ("box", "9:16"): 0.031,
-    ("bold", "16:9"): 0.09, ("bold", "9:16"): 0.07,
+    ("clean", "16:9"): 0.046, ("clean", "9:16"): 0.034, ("clean", "1:1"): 0.05,
+    ("box", "16:9"): 0.042, ("box", "9:16"): 0.031, ("box", "1:1"): 0.046,
+    ("bold", "16:9"): 0.09, ("bold", "9:16"): 0.07, ("bold", "1:1"): 0.11,
 }
-BOTTOM = {"16:9": 0.08, "9:16": 0.22}
+BOTTOM = {"16:9": 0.08, "9:16": 0.22, "1:1": 0.09}
 
 
 @cache

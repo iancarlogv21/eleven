@@ -1,4 +1,4 @@
-export type Aspect = "16:9" | "9:16";
+export type Aspect = "16:9" | "9:16" | "1:1";
 export type Motion = "auto" | "zoom_in" | "zoom_out" | "pan_left" | "pan_right" | "still";
 export type CaptionStyle = "none" | "clean" | "box" | "bold";
 
@@ -42,6 +42,19 @@ export type Scene = {
 
 export type Music = { id: string; name: string; seconds: number; volume: number };
 
+export type Thumbnail = {
+  scene: string;
+  text: string;
+  style: "bold" | "clean" | "band";
+  place: "left" | "center" | "bottom";
+};
+export type Details = {
+  title: string;
+  description: string;
+  tags: string[];
+  chapters: { scene: string; title: string }[];
+};
+
 export type Project = {
   title: string;
   script: string;
@@ -53,6 +66,8 @@ export type Project = {
   speed: number;
   music: Music | null;
   scenes: Scene[];
+  thumbnail: Thumbnail | null;
+  details: Details | null;
 };
 
 export type SavedProject = Project & { id: string; created_at: number; updated_at: number };

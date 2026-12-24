@@ -39,6 +39,7 @@ def cases() -> list[dict]:
     looks = [
         ("16:9", "clean", "fade"), ("9:16", "clean", "cut"), ("16:9", "bold", "cut"),
         ("9:16", "bold", "fade"), ("9:16", "box", "fade"), ("16:9", "none", "fade"),
+        ("1:1", "clean", "fade"), ("1:1", "bold", "cut"),
     ]
     out = []
     for aspect, captions, transition in looks:

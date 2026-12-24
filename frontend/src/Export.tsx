@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "./api";
-import { clock, credits, layout, FPS } from "./timing";
+import { PIXELS, SHAPE, clock, credits, layout, FPS } from "./timing";
 import type { Exported, Job, Project } from "./types";
 import { Dialog } from "./ui";
 
@@ -82,7 +82,7 @@ export default function Export({ id, project, left, onClose }: {
       ) : (
         <div className="ready">
           <p>
-            {project.aspect === "9:16" ? "Tall, 1080 by 1920" : "Wide, 1920 by 1080"}, {clock(layout(project).total / FPS)} long.
+            {PIXELS[project.aspect].join(" by ")} pixels, {clock(layout(project).total / FPS)} long.
             {missing.length > 0 && ` Scenes to check: ${missing.join(", ")}.`}
           </p>
           <button className="dark" onClick={start}>{newest ? "Export again" : "Export the video"}</button>
@@ -92,7 +92,7 @@ export default function Export({ id, project, left, onClose }: {
 
       {newest && !rendering && (
         <video
-          key={newest.id} className={newest.aspect === "9:16" ? "result tall" : "result"} controls preload="metadata"
+          key={newest.id} className={`result ${SHAPE[newest.aspect]}`} controls preload="metadata"
           poster={cover && `/files/media/${cover}`}
           src={`/files/exports/${newest.id}.mp4`}
         />
@@ -102,7 +102,7 @@ export default function Export({ id, project, left, onClose }: {
           {all.map((e) => (
             <li key={e.id}>
               <span className="grow">
-                {new Date(e.created_at * 1000).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}, {clock(e.seconds)}, {e.aspect === "9:16" ? "tall" : "wide"}, {(e.bytes / 1e6).toFixed(1)} MB
+                {new Date(e.created_at * 1000).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}, {clock(e.seconds)}, {SHAPE[e.aspect]}, {(e.bytes / 1e6).toFixed(1)} MB
               </span>
               <a className="button" href={`/api/exports/${e.id}/download?title=${encodeURIComponent(project.title)}`}>Download</a>
               <button

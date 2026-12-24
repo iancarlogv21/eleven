@@ -11,9 +11,9 @@ TAIL = 0.5
 FADE_FRAMES = 15
 MOTIONS = ("zoom_in", "pan_right", "zoom_out", "pan_left")
 LINE_LENGTH = {
-    ("clean", "16:9"): 44, ("clean", "9:16"): 24,
-    ("box", "16:9"): 44, ("box", "9:16"): 24,
-    ("bold", "16:9"): 18, ("bold", "9:16"): 14,
+    ("clean", "16:9"): 44, ("clean", "9:16"): 24, ("clean", "1:1"): 30,
+    ("box", "16:9"): 44, ("box", "9:16"): 24, ("box", "1:1"): 30,
+    ("bold", "16:9"): 18, ("bold", "9:16"): 14, ("bold", "1:1"): 16,
 }
 
 

@@ -1,15 +1,15 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { Player } from "./player";
-import { FPS, captionLines, clock, motionOf, type Span } from "./timing";
+import { FPS, SHAPE, captionLines, clock, motionOf, type Span } from "./timing";
 import type { Project } from "./types";
 
 // Same numbers as TEXT and BOTTOM in backend/app/captions.py.
 const TEXT = {
-  clean: { "16:9": 4.6, "9:16": 3.4 },
-  box: { "16:9": 4.2, "9:16": 3.1 },
-  bold: { "16:9": 9, "9:16": 7 },
+  clean: { "16:9": 4.6, "9:16": 3.4, "1:1": 5 },
+  box: { "16:9": 4.2, "9:16": 3.1, "1:1": 4.6 },
+  bold: { "16:9": 9, "9:16": 7, "1:1": 11 },
 };
-const BOTTOM = { "16:9": 8, "9:16": 22 };
+const BOTTOM = { "16:9": 8, "9:16": 22, "1:1": 9 };
 const EDGE = 12;
 
 export default function Stage({ project, spans, total, player }: {
@@ -73,7 +73,7 @@ export default function Stage({ project, spans, total, player }: {
   return (
     <section className="stage" aria-label="Preview">
       <div className="stage-room">
-        <div className={project.aspect === "9:16" ? "screen tall" : "screen"} onClick={player.toggle}>
+        <div className={`screen ${SHAPE[project.aspect]}`} onClick={player.toggle}>
           {project.scenes.map((scene, i) =>
             Math.abs(i - near) > 1 ? null : (
               <div

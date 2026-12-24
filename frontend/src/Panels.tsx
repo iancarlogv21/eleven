@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "./api";
-import { neededSeconds, sceneSeconds, voiceIsOld } from "./timing";
+import { SHAPE, neededSeconds, sceneSeconds, voiceIsOld } from "./timing";
 import type { CaptionStyle, Found, Motion, Project, Scene, Status } from "./types";
 import { Choice, FilePick } from "./ui";
 
@@ -95,7 +95,7 @@ function Pictures({ scene, project, status, patch, onError, onKeys }: {
         <p className="hint">Free photo search, 10 new searches a day. <button className="link" onClick={onKeys}>Add a Pexels key</button> for more photos and clips.</p>
       )}
       {found && (found.length ? (
-        <div className={project.aspect === "9:16" ? "grid tall" : "grid"}>
+        <div className={`grid ${SHAPE[project.aspect]}`}>
           {found.map((f) => (
             <button
               key={f.id} title={f.alt} aria-label={`Use: ${f.alt}`} disabled={!!busy} data-busy={busy === f.id}
@@ -274,7 +274,7 @@ export function VideoPanel({ project, status, edit, onError, onKeys, todo, sayAl
         <h2>Whole video</h2>
         <Choice
           label="Shape" value={project.aspect} onChange={(aspect) => set({ aspect })}
-          options={[{ value: "16:9", label: "Wide" }, { value: "9:16", label: "Tall" }]}
+          options={[{ value: "16:9", label: "Wide" }, { value: "9:16", label: "Tall" }, { value: "1:1", label: "Square" }]}
         />
         <Choice
           label="Between scenes" value={project.transition} onChange={(transition) => set({ transition })}

@@ -1,5 +1,5 @@
 import type {
-  Aspect, Exported, Found, Job, Media, Music, Plan, Project, ProjectCard, SavedProject, Status, Voice,
+  Aspect, Details, Exported, Found, Job, Media, Music, Plan, Project, ProjectCard, SavedProject, Status, Voice,
 } from "./types";
 
 export function explain(status: number, body: unknown): string {
@@ -50,6 +50,7 @@ export const api = {
   remove: (id: string) => call<void>("DELETE", `/projects/${id}`),
   plan: (script: string) => call<Plan>("POST", "/scenes", { script }),
   draft: (topic: string, seconds: number) => call<{ script: string }>("POST", "/script", { topic, seconds }),
+  details: (project: Project) => call<Details>("POST", "/details", project),
   search: (q: string, kind: string, aspect: Aspect, signal?: AbortSignal) =>
     call<Found[]>("GET", `/media?${new URLSearchParams({ q, kind, aspect })}`, undefined, signal),
   take: (id: string) => call<Media>("POST", "/media", { id }),
