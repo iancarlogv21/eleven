@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "./api";
-import { SHAPE, neededSeconds, sceneSeconds, voiceIsOld } from "./timing";
+import { SHAPE, clock, neededSeconds, sceneSeconds, voiceIsOld } from "./timing";
 import type { CaptionStyle, Found, Motion, Project, Scene, Status } from "./types";
 import { Choice, FilePick } from "./ui";
 
@@ -102,6 +102,7 @@ function Pictures({ scene, project, status, patch, onError, onKeys }: {
               onClick={() => get(f.id, () => api.take(f.id))}
             >
               <img src={f.thumb} alt="" loading="lazy" onError={(e) => (e.currentTarget.parentElement!.hidden = true)} />
+              {f.seconds > 0 && <span>{clock(f.seconds)}</span>}
             </button>
           ))}
         </div>

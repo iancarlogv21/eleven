@@ -82,7 +82,7 @@ export type ProjectCard = {
   seconds: number;
 };
 
-export type Found = { id: string; kind: "image" | "video"; thumb: string; alt: string; credit: Credit };
+export type Found = { id: string; kind: "image" | "video"; seconds: number; thumb: string; alt: string; credit: Credit };
 export type Speaker = { id: string; name: string; about: string };
 export type Status = { gemini: boolean; pexels: boolean; voice: boolean; speakers: Speaker[] };
 export type Plan = {

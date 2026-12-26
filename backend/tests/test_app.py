@@ -261,6 +261,19 @@ class App(unittest.TestCase):
             found = self.web.get("/api/media?q=sea").json()
         self.assertEqual(found[0]["credit"]["author"], "Someone")
         self.assertNotIn("url", found[0])
+        self.assertEqual(found[0]["seconds"], 0)
+        clip = {
+            "video_files": [
+                {"file_type": "video/mp4", "width": w, "height": h, "link": f"https://videos.pexels.com/{w}.mp4"}
+                for w, h in ((640, 360), (1920, 1080), (3840, 2160))
+            ],
+            "image": "https://images.pexels.com/v.jpg", "duration": 14, "user": {"name": "Someone"},
+            "url": "https://www.pexels.com/video/1",
+        }
+        with patch.dict(os.environ, PEXELS_API_KEY="x"), patch.object(library, "_get", return_value={"videos": [clip]}):
+            found = self.web.get("/api/media?q=runner&kind=video").json()
+        self.assertEqual((found[0]["kind"], found[0]["seconds"]), ("video", 14))
+        self.assertEqual(library._found[found[0]["id"]]["url"], "https://videos.pexels.com/1920.mp4")
         open_photo = {
             "url": "https://example.org/a.jpg", "thumbnail": "https://example.org/t.jpg", "title": "Sea",
             "creator": "Someone", "source": "flickr", "foreign_landing_url": "https://example.org/a",

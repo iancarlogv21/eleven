@@ -33,7 +33,7 @@ def _remember(item: dict) -> dict:
     _found[key] = item
     while len(_found) > 20000:
         _found.popitem(last=False)
-    return {"id": key, **{k: item[k] for k in ("kind", "thumb", "alt", "credit")}}
+    return {"id": key, "seconds": item.get("seconds", 0), **{k: item[k] for k in ("kind", "thumb", "alt", "credit")}}
 
 
 def _get(client: httpx.Client, url: str, **kw) -> dict:
@@ -77,7 +77,7 @@ def _pexels(client: httpx.Client, query: str, kind: str, aspect: str) -> list[di
         if files:
             best = min(files, key=lambda f: abs(max(f["width"], f["height"] or 0) - 1920))
             out.append({
-                "kind": "video", "url": best["link"], "thumb": v["image"], "alt": query,
+                "kind": "video", "url": best["link"], "thumb": v["image"], "alt": query, "seconds": v.get("duration") or 0,
                 "credit": {"author": v["user"]["name"], "source": "Pexels", "url": v["url"], "license": "Pexels"},
             })
     return out
