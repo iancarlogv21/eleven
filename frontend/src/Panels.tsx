@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import { SHAPE, clock, neededSeconds, sceneSeconds, voiceIsOld } from "./timing";
-import type { CaptionStyle, Found, Motion, Project, Scene, Status } from "./types";
+import type { CaptionStyle, Found, Look, Motion, Project, Scene, Status } from "./types";
 import { Choice, FilePick } from "./ui";
 
 const MOTIONS: { value: Motion; label: string }[] = [
@@ -14,7 +14,7 @@ function Pictures({ scene, project, status, patch, onError, onKeys }: {
   patch: (part: Partial<Scene>, tag?: string) => void; onError: (text: string) => void; onKeys: () => void;
 }) {
   const [query, setQuery] = useState(scene.keyword);
-  const [kind, setKind] = useState<"image" | "video">("image");
+  const [kind, setKind] = useState<Look>(status.pexels ? project.look : "image");
   const [found, setFound] = useState<Found[] | null>(null);
   const [busy, setBusy] = useState("");
   const stop = useRef<AbortController | null>(null);
@@ -262,8 +262,8 @@ export function VideoPanel({ project, status, edit, onError, onKeys, todo, sayAl
   project: Project; status: Status;
   edit: (make: (p: Project) => Project, tag?: string) => void;
   onError: (text: string) => void; onKeys: () => void;
-  todo: { noVoice: number; oldVoice: number; noPicture: number; speaking: number; looking: number };
-  sayAll: () => void; findAll: () => void;
+  todo: { noVoice: number; oldVoice: number; noPicture: number; still: number; speaking: number; looking: number };
+  sayAll: () => void; findAll: (swap?: boolean) => void;
 }) {
   const [busy, setBusy] = useState(false);
   const set = (part: Partial<Project>, tag?: string) => edit((p) => ({ ...p, ...part }), tag);
@@ -281,9 +281,20 @@ export function VideoPanel({ project, status, edit, onError, onKeys, todo, sayAl
           label="Between scenes" value={project.transition} onChange={(transition) => set({ transition })}
           options={[{ value: "fade", label: "Fade" }, { value: "cut", label: "Cut" }]}
         />
+        {status.pexels && (
+          <Choice
+            label="New scenes show" value={project.look} onChange={(look) => set({ look })}
+            options={[{ value: "video", label: "Moving clips" }, { value: "image", label: "Photos" }]}
+          />
+        )}
         {todo.noPicture > 0 && (
-          <button disabled={todo.looking > 0} onClick={findAll}>
+          <button disabled={todo.looking > 0} onClick={() => findAll()}>
             {todo.looking ? `Finding pictures, ${todo.looking} left` : `Find pictures for ${scenes(todo.noPicture)}`}
+          </button>
+        )}
+        {todo.still > 0 && !todo.noPicture && (
+          <button disabled={todo.looking > 0} onClick={() => findAll(true)}>
+            {todo.looking ? `Looking for clips, ${todo.looking} left` : `Swap ${todo.still} ${todo.still === 1 ? "photo" : "photos"} for moving clips`}
           </button>
         )}
       </section>

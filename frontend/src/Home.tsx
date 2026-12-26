@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api";
 import Logo from "./Logo";
 import { SHAPE, clock } from "./timing";
-import type { Aspect, Project, ProjectCard, SavedProject, Status } from "./types";
+import type { Aspect, Look, Project, ProjectCard, SavedProject, Status } from "./types";
 import { Choice, Keys, Notice } from "./ui";
 
 const SAMPLE = `Every cup of coffee starts as a small red cherry, growing on a mountain farm. Workers pick each cherry by hand, and only when it is ripe.
@@ -23,6 +23,7 @@ export default function Home({ status, onStatus, onMade }: {
   const [minutes, setMinutes] = useState("1");
   const [aspect, setAspect] = useState<Aspect>("16:9");
   const [speaker, setSpeaker] = useState("af_heart");
+  const [look, setLook] = useState<Look>("video");
   const [busy, setBusy] = useState<"" | "plan" | "draft">("");
   const [error, setError] = useState("");
   const [cards, setCards] = useState<ProjectCard[] | null>(null);
@@ -42,6 +43,7 @@ export default function Home({ status, onStatus, onMade }: {
       const plan = await api.plan(script);
       const project: Project = {
         title: plan.title, script, aspect, speaker, speed: 1, transition: "fade",
+        look: status.pexels ? look : "image",
         captions: aspect === "16:9" ? "clean" : "bold", caption_place: "bottom", music: null,
         thumbnail: null, details: null,
         scenes: plan.scenes.map((s) => ({ ...blank, ...s, id: crypto.randomUUID() })),
@@ -104,6 +106,17 @@ export default function Home({ status, onStatus, onMade }: {
                 { value: "1:1", label: "Square, for feed posts" },
               ]}
             />
+            {status.pexels ? (
+              <Choice
+                label="Show" value={look} onChange={setLook}
+                options={[{ value: "video", label: "Moving clips" }, { value: "image", label: "Photos" }]}
+              />
+            ) : (
+              <div className="field">
+                <span className="label">Show</span>
+                <p>Photos. For moving clips of people and places, <button className="link" onClick={() => setKeys(true)}>add a free Pexels key</button>.</p>
+              </div>
+            )}
             <label className="field">
               <span className="label">Voice</span>
               <select value={speaker} onChange={(e) => setSpeaker(e.target.value)}>

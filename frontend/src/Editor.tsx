@@ -3,10 +3,11 @@ import { api } from "./api";
 import Export from "./Export";
 import { begin, change } from "./history";
 import Publish from "./Publish";
+import { canMove, choices, kinds } from "./pick";
 import { ScenePanel, VideoPanel } from "./Panels";
 import { usePlayer } from "./player";
 import Stage from "./Stage";
-import { FPS, layout, voiceIsOld } from "./timing";
+import { FPS, layout, sceneSeconds, voiceIsOld } from "./timing";
 import Timeline from "./Timeline";
 import type { Project, SavedProject, Scene, Status } from "./types";
 import { Keys, Notice } from "./ui";
@@ -140,26 +141,35 @@ export default function Editor({ saved, fresh, status, onStatus, onLeave }: {
     }
   }, [arrive]);
 
-  const findAll = useCallback(async () => {
-    const waiting = now.current.scenes.filter((s) => !s.media && s.keyword.trim());
+  const clips = status.pexels;
+  const findAll = useCallback(async (swap = false) => {
+    const waiting = now.current.scenes.filter((s) => (swap ? canMove(s) : !s.media && s.keyword.trim()));
+    const order = kinds(clips ? now.current.look : "image", swap);
     setFinding(Object.fromEntries(waiting.map((s) => [s.id, true])));
     const used = new Set(now.current.scenes.map((s) => s.media?.credit?.url));
     let failed = "";
     const work = async () => {
       for (let s = waiting.shift(); s && !failed && live.current; s = waiting.shift()) {
         const { id, keyword } = s;
+        let done = false;
         try {
-          const found = await api.search(keyword, "image", now.current.aspect);
-          const options = found.filter((f) => !used.has(f.credit.url)).slice(0, 3);
-          for (const pick of options) {
-            used.add(pick.credit.url);
-            try {
-              const media = await api.take(pick.id);
-              if (live.current) arrive(id, { media });
-              break;
-            } catch {
-              // That site did not give the file. Try the next result.
+          for (const kind of order) {
+            const found = await api.search(keyword, kind, now.current.aspect);
+            for (const pick of choices(found, sceneSeconds(s), used).slice(0, 3)) {
+              used.add(pick.credit.url);
+              try {
+                const media = await api.take(pick.id);
+                if (!live.current) return;
+                // A swap can be undone, scene by scene.
+                if (swap) patch(id, { media, focus_x: 0.5, focus_y: 0.5 });
+                else arrive(id, { media });
+                done = true;
+                break;
+              } catch {
+                // That site did not give the file. Try the next result.
+              }
             }
+            if (done) break;
           }
         } catch (e) {
           failed = (e as Error).message;
@@ -171,7 +181,7 @@ export default function Editor({ saved, fresh, status, onStatus, onLeave }: {
     if (!live.current) return;
     setFinding({});
     if (failed) setError(failed);
-  }, [arrive]);
+  }, [arrive, clips, patch]);
 
   const filled = useRef(false);
   useEffect(() => {
@@ -251,6 +261,7 @@ export default function Editor({ saved, fresh, status, onStatus, onLeave }: {
   const noVoice = project.scenes.filter((s) => s.narration.trim() && !s.voice).length;
   const oldVoice = project.scenes.filter((s) => s.voice?.source === "made" && voiceIsOld(s, project)).length;
   const noPicture = project.scenes.filter((s) => !s.media).length;
+  const still = clips ? project.scenes.filter(canMove).length : 0;
   const speaking = Object.values(voicing).filter(Boolean).length;
   const looking = Object.values(finding).filter(Boolean).length;
 
@@ -316,7 +327,7 @@ export default function Editor({ saved, fresh, status, onStatus, onLeave }: {
           ) : tab === "video" ? (
             <VideoPanel
               project={project} status={status} edit={edit} onError={setError} onKeys={() => setOpen("keys")}
-              todo={{ noVoice, oldVoice, noPicture, speaking, looking }} sayAll={sayAll} findAll={findAll}
+              todo={{ noVoice, oldVoice, noPicture, still, speaking, looking }} sayAll={sayAll} findAll={findAll}
             />
           ) : scene ? (
             <ScenePanel

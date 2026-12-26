@@ -88,6 +88,7 @@ class Project(BaseModel):
     script: str = ""
     aspect: Aspect = "16:9"
     transition: Literal["fade", "cut"] = "fade"
+    look: Literal["image", "video"] = "image"
     captions: CaptionStyle = "clean"
     caption_place: Literal["bottom", "middle"] = "bottom"
     speaker: str = "af_heart"

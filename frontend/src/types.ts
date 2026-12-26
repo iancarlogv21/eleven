@@ -1,5 +1,6 @@
 export type Aspect = "16:9" | "9:16" | "1:1";
 export type Motion = "auto" | "zoom_in" | "zoom_out" | "pan_left" | "pan_right" | "still";
+export type Look = "image" | "video";
 export type CaptionStyle = "none" | "clean" | "box" | "bold";
 
 export type Credit = { author: string; source: string; url: string; license: string };
@@ -60,6 +61,7 @@ export type Project = {
   script: string;
   aspect: Aspect;
   transition: "fade" | "cut";
+  look: Look;
   captions: CaptionStyle;
   caption_place: "bottom" | "middle";
   speaker: string;

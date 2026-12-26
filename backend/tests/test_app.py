@@ -83,6 +83,7 @@ class App(unittest.TestCase):
 
     def test_projects(self):
         made = self.project()
+        self.assertEqual(made["look"], "image")
         made["title"] = "Renamed"
         self.assertEqual(self.web.put(f"/api/projects/{made['id']}", json=made).json()["title"], "Renamed")
         self.assertIn("Renamed", [p["title"] for p in self.web.get("/api/projects").json()])
