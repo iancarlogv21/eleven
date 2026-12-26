@@ -10,7 +10,7 @@ Paste a script and get a narrated video: scenes, pictures, voice, captions and m
 ## What it does
 
 - **Plans the scenes.** Gemini splits the script and picks what each scene should show. Without a Gemini key, a local splitter does it.
-- **Finds the pictures.** Photos and clips from Pexels, or openly licensed photos from Openverse when there is no key. Your own files work too.
+- **Finds the pictures.** With a free Pexels key, scenes fill with moving clips of people and places, and with photos where no clip fits. Without a key it finds openly licensed photos from Openverse. Your own files work too.
 - **Speaks the narration.** Eight English voices run on your computer with Kokoro, so there is no cost per minute. You can also record your own voice, in any language.
 - **Times the captions to the words.** Three styles, including one that lights up each word as it is said, and an SRT file.
 - **Shows it before exporting.** The preview plays the same camera moves, crossfades, captions and sound as the export.
@@ -52,7 +52,7 @@ Both are optional and free to get. Add them in the app under **Keys**; they are 
 | Key | What it adds |
 | --- | --- |
 | [Gemini](https://aistudio.google.com/apikey) | Writes a script from a topic, plans better scenes and searches, and writes the title, description and tags |
-| [Pexels](https://www.pexels.com/api/) | Better photos, and video clips. Without it, new photo searches stop at 10 a day |
+| [Pexels](https://www.pexels.com/api/) | Video clips, and better photos. Without it, new photo searches stop at 10 a day |
 
 ## How it works
 
